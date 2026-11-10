@@ -47,6 +47,7 @@ SESSION_DAYS = 365
 EDITABLE = {
     'title': str, 'author': str, 'language': str, 'sourceLang': str, 'targetLang': str,
     'cfi': str, 'fraction': (int, float), 'lastOpened': (int, float), 'hasCover': bool,
+    'track': int, 'position': (int, float),  # audiobooks: chapter index and seconds into it
 }
 LOCK = threading.Lock()
 
@@ -68,8 +69,9 @@ MIME = {
 # Book content renders in blob: iframes that inherit this policy, so scripts inside
 # EPUBs never run (foliate-js requires this; see its README "Security").
 CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' blob:; "
-       "img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; "
-       "worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob: data:; "
+       "img-src 'self' blob: data: https://archive.org https://*.archive.org; font-src 'self' blob: data:; connect-src 'self' blob: data:; "
+       "worker-src 'self' blob:; frame-src 'self' blob:; "
+       "media-src 'self' blob: data: https://archive.org https://*.archive.org; "
        "object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'")
 
 
@@ -516,6 +518,85 @@ def download_wikisource(lang, page, dest):
         {'lang': lang, 'page': page, 'format': 'epub-3'}), dest, timeout=180)
 
 
+# ---------- audiobooks (Internet Archive) ----------
+
+ARCHIVE = 'https://archive.org'
+ARCHIVE_LANGS = {'en': 'eng English', 'de': 'deu ger German', 'fr': 'fra fre French', 'es': 'spa Spanish',
+                 'it': 'ita Italian', 'ru': 'rus Russian', 'ro': 'ron rum Romanian'}
+ARCHIVE_ID_RE = re.compile(r'^[A-Za-z0-9][\w.-]{0,99}$')
+# LibriVox, plus recordings their uploaders put under an open licence (LibriVox has only ~76 Russian books)
+AUDIO_QUERY = ('mediatype:audio AND (collection:librivoxaudio OR (licenseurl:* AND '
+               '(subject:audiobook OR subject:аудиокнига OR collection:audio_bookspoetry)))')
+
+
+def first(value):
+    """Archive fields are a string or a list of them."""
+    return str((value[0] if value else '') if isinstance(value, list) else value or '').strip()
+
+
+def archive_lang(value, fallback):
+    for v in value if isinstance(value, list) else [value]:
+        code = next((c for c, names in ARCHIVE_LANGS.items() if str(v) in names.split()), None)
+        if code:
+            return code
+    return fallback
+
+
+def audio_search(q, lang, page):
+    key = ('audio', q.casefold(), lang, page)
+    hit = _store_cache.get(key)
+    if hit and time.time() - hit[0] < 6 * 3600:
+        return hit[1]
+    query = AUDIO_QUERY + (f' AND language:({" OR ".join(ARCHIVE_LANGS[lang].split())})' if lang else '')
+    for word in re.findall(r'\w+', q.lower())[:8]:  # lowercase words only: no operators (AND, OR, NOT) or syntax
+        query += f' AND (title:{word} OR creator:{word})'
+    url = f'{ARCHIVE}/advancedsearch.php?' + urllib.parse.urlencode(
+        [('q', query), *[('fl[]', f) for f in ('identifier', 'title', 'creator', 'language')],
+         ('sort[]', 'downloads desc'), ('rows', 25), ('page', page), ('output', 'json')])
+    with http_get(url) as res:
+        found = json.loads(res.read(MAX_JSON * 32))['response']
+    books = [{'id': d['identifier'], 'source': f'archive:{d["identifier"]}', 'kind': 'audio',
+              'title': first(d.get('title'))[:300] or d['identifier'], 'author': first(d.get('creator'))[:300],
+              'language': archive_lang(d.get('language'), lang)}
+             for d in found['docs'] if ARCHIVE_ID_RE.match(str(d.get('identifier', '')))]
+    result = {'books': books, 'more': page * 25 < found['numFound']}
+    if len(_store_cache) > 500:
+        _store_cache.clear()
+    _store_cache[key] = (time.time(), result)
+    return result
+
+
+def seconds(value):
+    """Track length as the Archive writes it: '1496.5', '24:56' or '1:02:03'."""
+    try:
+        return round(sum(float(x) * 60 ** i for i, x in enumerate(reversed(str(value).split(':')))), 1)
+    except ValueError:
+        return 0
+
+
+def audio_tracks(identifier):
+    """An Archive item's title, author, language and its MP3 chapters in order."""
+    with http_get(f'{ARCHIVE}/metadata/{identifier}') as res:
+        data = json.loads(res.read(MAX_JSON * 256))
+    files = [f for f in data.get('files', []) if str(f.get('name', '')).lower().endswith('.mp3')]
+    # LibriVox's 64 kbps copies are a third the size of the originals: kinder to mobile data
+    files = [f for f in files if f.get('format') == '64Kbps MP3'] or [f for f in files if f.get('source') == 'original'] or files
+    natural = lambda f: [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', f['name'])]
+    tracks = [{'name': f['name'], 'title': first(f.get('title'))[:200] or f['name'].rsplit('/', 1)[-1][:-4],
+               'duration': seconds(f.get('length', 0))} for f in sorted(files, key=natural)[:1000]]
+    if not tracks:
+        raise FileNotFoundError(f'no MP3 files in {identifier}')
+    info = data.get('metadata', {})
+    return tracks, {'title': first(info.get('title'))[:300] or identifier, 'author': first(info.get('creator'))[:300],
+                    'language': archive_lang(info.get('language'), '')}
+
+
+def audio_cover(identifier):
+    with http_get(f'{ARCHIVE}/services/img/{identifier}') as res:
+        data = res.read(MAX_COVER)
+    return data if data.startswith((b'\xff\xd8', b'\x89PNG', b'RIFF', b'GIF8')) else None
+
+
 # ---------- HTTP ----------
 
 class Handler(BaseHTTPRequestHandler):
@@ -588,6 +669,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.upload()
         if parts == ['api', 'store'] and m == 'GET':
             return self.store_search()
+        if parts == ['api', 'store', 'audio'] and m in ('GET', 'POST'):
+            return self.audio_search() if m == 'GET' else self.audio_add()
         if parts == ['api', 'store', 'wikisource'] and m == 'POST':
             return self.wikisource_add()
         if parts[:2] == ['api', 'store'] and len(parts) in (3, 4):
@@ -830,13 +913,21 @@ class Handler(BaseHTTPRequestHandler):
         os.replace(tmp, dest)
         return self.send(201, add_to_library(self.user['id'], name, dest, title=name[: -len(ext.group(1))]))
 
-    def store_search(self):
+    def store_params(self):
         params = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
         q = params.get('q', [''])[0].strip()[:100]
         lang = params.get('lang', [''])[0]
         page = params.get('page', ['1'])[0]
         if lang and lang not in STORE_LANGS or not page.isdigit() or not 1 <= int(page) <= 200:
             raise ValueError('invalid store query')
+        return q, lang, page
+
+    def mark_owned(self, result):
+        owned = {b.get('source') for b in load_lib().values() if b.get('owner') == self.user['id']}
+        return self.send(200, {**result, 'books': [{**book, 'owned': book['source'] in owned} for book in result['books']]})
+
+    def store_search(self):
+        q, lang, page = self.store_params()
         try:
             result = store_search(q, lang, int(page))
         except Exception as e:
@@ -847,9 +938,44 @@ class Handler(BaseHTTPRequestHandler):
                 result = {**result, 'books': result['books'] + wikisource_search(q, lang)}
             except Exception as e:  # Gutenberg's results still show
                 print('wikisource search failed:', repr(e), flush=True)
-        owned = {b.get('source') for b in load_lib().values() if b.get('owner') == self.user['id']}
-        result = {**result, 'books': [{**book, 'owned': book['source'] in owned} for book in result['books']]}
-        return self.send(200, result)
+        return self.mark_owned(result)
+
+    def audio_search(self):
+        q, lang, page = self.store_params()
+        try:
+            return self.mark_owned(audio_search(q, lang, int(page)))
+        except Exception as e:
+            print('audiobook search failed:', repr(e), flush=True)
+            return self.error(502, 'The Internet Archive could not be reached. Try again in a moment.')
+
+    def audio_add(self):
+        """Save an audiobook's chapter list (not its audio: that streams from the Archive) to this library."""
+        ident = str(self.json_body().get('id', ''))
+        if not ARCHIVE_ID_RE.match(ident):
+            raise ValueError('invalid audiobook')
+        source = f'archive:{ident}'
+        existing = next((b for b in load_lib().values() if b.get('owner') == self.user['id'] and b.get('source') == source), None)
+        if existing:
+            return self.send(200, existing)
+        try:
+            tracks, info = audio_tracks(ident)
+        except Exception as e:
+            print('audiobook failed:', ident, repr(e), flush=True)
+            return self.error(502, 'This audiobook could not be loaded from the Internet Archive.')
+        book_id = secrets.token_hex(8)
+        try:
+            cover = audio_cover(ident)
+        except Exception:
+            cover = None
+        if cover:
+            (COVERS / book_id).write_bytes(cover)
+        meta = {'id': book_id, 'owner': self.user['id'], 'kind': 'audio', 'source': source, 'archiveId': ident,
+                'tracks': tracks, 'added': time.time() * 1000, 'hasCover': bool(cover), **info}
+        with LOCK:
+            lib = load_lib()
+            lib[book_id] = meta
+            save_lib(lib)
+        return self.send(201, meta)
 
     def store_cover(self, gid):
         try:
@@ -922,7 +1048,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.command == 'DELETE':
                 del lib[book_id]
                 save_lib(lib)
-                (BOOKS / meta['file']).unlink(missing_ok=True)
+                if meta.get('file'):  # audiobooks have none
+                    (BOOKS / meta['file']).unlink(missing_ok=True)
                 (COVERS / book_id).unlink(missing_ok=True)
                 return self.send(204)
         return self.error(405, 'method not allowed')
@@ -931,7 +1058,7 @@ class Handler(BaseHTTPRequestHandler):
         meta = self.own(load_lib(), book_id)
         if not meta:
             return self.error(404, 'no such book')
-        path = BOOKS / meta['file'] if kind == 'file' else COVERS / book_id
+        path = BOOKS / meta.get('file', '-') if kind == 'file' else COVERS / book_id
         if kind == 'cover' and self.command == 'PUT':
             data = self.body(MAX_COVER)
             if not data.startswith((b'\xff\xd8', b'\x89PNG', b'RIFF', b'GIF8')):

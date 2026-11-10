@@ -149,7 +149,12 @@ const request = async (path, opts = {}) => {
     }
     return res
 }
-const patchBook = (id, data) => api(`/api/books/${id}`, { method: 'PATCH', body: JSON.stringify(data), keepalive: true })
+let saving = Promise.resolve() // settles once every PATCH sent so far has
+const patchBook = (id, data) => {
+    const done = api(`/api/books/${id}`, { method: 'PATCH', body: JSON.stringify(data), keepalive: true })
+    saving = Promise.allSettled([saving, done])
+    return done
+}
 
 // ---------- layers (sheets + reader) wired to the back button ----------
 
@@ -233,16 +238,18 @@ const coverEl = book => h('div', { class: 'cover' },
     book.hasCover ? h('img', { src: `/api/books/${book.id}/cover`, alt: '', loading: 'lazy', decoding: 'async' }) : genCover(book))
 const meter = fraction => h('div', { class: 'meter', role: 'presentation' }, h('span', { style: `width:${Math.round((fraction || 0) * 100)}%` }))
 const pct = f => `${Math.round((f || 0) * 100)}%`
+const isAudio = book => book.kind === 'audio'
+const done = book => `${pct(book.fraction)} ${isAudio(book) ? 'listened' : 'read'}`
 
 const renderLibrary = () => {
     const shelf = $('#shelf')
     shelf.replaceChildren(...books.map(book => h('li', { class: 'book' },
-        h('button', { class: 'book-open', type: 'button', onclick: () => openBook(book.id), 'aria-label': `${book.title}${book.author ? `, ${book.author}` : ''}, ${pct(book.fraction)} read` },
+        h('button', { class: 'book-open', type: 'button', onclick: () => openBook(book.id), 'aria-label': `${book.title}${book.author ? `, ${book.author}` : ''}, ${done(book)}` },
             coverEl(book),
             h('p', { class: 'b-title' }, book.title || 'Untitled'),
             h('p', { class: 'b-author' }, book.author || ' '),
             meter(book.fraction),
-            h('p', { class: 'b-pct' }, !book.fraction ? '\u00a0' : book.fraction >= 0.995 ? 'Finished' : `${pct(book.fraction)} read`)),
+            h('p', { class: 'b-pct' }, !book.fraction ? '\u00a0' : book.fraction >= 0.995 ? 'Finished' : done(book))),
         h('button', { class: 'icon-btn book-more', type: 'button', 'aria-label': `Options for ${book.title}`, onclick: () => openBookOptions(book.id) },
             icon('more')))))
 
@@ -252,11 +259,11 @@ const renderLibrary = () => {
     if (recent) cont.replaceChildren(h('button', { class: 'continue-card', type: 'button', onclick: () => openBook(recent.id) },
         coverEl(recent),
         h('div', {},
-            h('p', { class: 'c-label' }, 'Continue reading'),
+            h('p', { class: 'c-label' }, isAudio(recent) ? 'Continue listening' : 'Continue reading'),
             h('h2', {}, recent.title || 'Untitled'),
             h('p', { class: 'c-author' }, recent.author || ''),
             meter(recent.fraction),
-            h('p', { class: 'c-meta' }, `${pct(recent.fraction)} read${recent.targetLang ? ` · Translating into ${langName(recent.targetLang)}` : ''}`))))
+            h('p', { class: 'c-meta' }, `${done(recent)}${recent.targetLang && !isAudio(recent) ? ` · Translating into ${langName(recent.targetLang)}` : ''}`))))
 
     $('#shelf-wrap').hidden = !books.length
     $('#shelf-count').textContent = books.length ? `(${books.length})` : ''
@@ -264,6 +271,7 @@ const renderLibrary = () => {
 }
 
 const loadLibrary = async () => {
+    await saving // or a reading position saved on close could come back stale
     try { books = await api('/api/books') }
     catch (e) { toast(e.message) }
     renderLibrary()
@@ -362,7 +370,9 @@ const openBookOptions = id => {
     const remove = $('#bk-remove')
     remove.textContent = 'Remove from library'
     remove.dataset.armed = ''
+    $('#bk-read').textContent = isAudio(book) ? 'Listen' : 'Read'
     $('#bk-read').onclick = () => { closeSheet(); setTimeout(() => openBook(id), 50) }
+    $('#bk-lang').hidden = isAudio(book)
     $('#bk-lang').onclick = () => openLangSheet(book)
     remove.onclick = async () => {
         if (!remove.dataset.armed) {
@@ -445,6 +455,7 @@ const applyReaderSettings = () => {
 
 const openBook = async id => {
     const meta = byId(id)
+    if (isAudio(meta ?? {})) return openPlayer(id)
     if (!meta || view) return
     current = meta
     document.body.classList.add('reading')
@@ -512,7 +523,7 @@ const flushProgress = () => {
     Object.assign(current, data)
     patchBook(current.id, data).catch(() => {})
 }
-document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flushProgress())
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushProgress(); saveListening() } })
 
 let sliding = false
 const onRelocate = ({ detail }) => {
@@ -525,7 +536,7 @@ const onRelocate = ({ detail }) => {
     const mins = Math.round(time?.section ?? 0)
     $('#r-time').textContent = mins > 0 ? `${mins} min left in chapter` : chapter ? 'Last page of chapter' : ''
     if (!sliding) $('#r-progress').value = fraction
-    hidePill()
+    if (!$('#lk-pill').hidden) placePill() // iOS can nudge the page while selecting: keep the pill
     clearTimeout(saveTimer)
     saveTimer = setTimeout(flushProgress, 1200)
 }
@@ -733,9 +744,35 @@ const checkSelection = (doc, fromMouse) => {
         doc,
     }
     if (fromMouse) openLookup()
-    else $('#lk-pill').hidden = false
+    else placePill()
 }
 const hidePill = () => { $('#lk-pill').hidden = true }
+
+// Put the pill next to the selection, where the system Copy / Look Up menu isn't: that menu opens
+// above the selection, or below it when the selection is near the top of the screen.
+const PILL_H = 48, HANDLE = 30, MENU = 64, EDGE = 56
+const placePill = () => {
+    const pill = $('#lk-pill')
+    const sel = pending?.doc.getSelection()
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return hidePill()
+    const win = pending.doc.defaultView
+    const frame = win.frameElement?.getBoundingClientRect()
+    const scale = frame && win.innerWidth ? frame.width / win.innerWidth : 1
+    const rects = [...sel.getRangeAt(0).getClientRects()]
+        .map(r => ({ left: (frame?.left ?? 0) + r.left * scale, right: (frame?.left ?? 0) + r.right * scale,
+            top: (frame?.top ?? 0) + r.top * scale, bottom: (frame?.top ?? 0) + r.bottom * scale }))
+        .filter(r => r.right > r.left && r.bottom > r.top && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight)
+    if (!rects.length) return hidePill() // the selection is on another page now
+    pill.hidden = false
+    const first = rects[0], last = rects.at(-1)
+    let y = last.bottom + HANDLE + (first.top < EDGE + MENU ? MENU : 0)
+    let line = last
+    if (y > innerHeight - EDGE - PILL_H) { y = first.top - HANDLE - MENU - PILL_H; line = first }
+    if (y < EDGE) return pill.removeAttribute('style') // no room: the default spot at the bottom
+    const half = pill.offsetWidth / 2
+    const x = Math.min(Math.max((line.left + line.right) / 2, 16 + half), innerWidth - 16 - half)
+    pill.style.cssText = `top:${Math.round(y)}px; left:${Math.round(x)}px; bottom:auto`
+}
 $('#lk-pill').addEventListener('click', () => openLookup())
 
 let lookupSeq = 0
@@ -947,7 +984,7 @@ const STORE_LANGS = [['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français'], 
     ['ru', 'Русский'], ['ro', 'Română'], ['', 'All languages']]
 const storeEl = $('#store')
 const storeList = $('#store-list')
-const storeState = { q: '', lang: 'en', page: 1, seq: 0, loaded: false, anyLang: false }
+const storeState = { q: '', lang: 'en', page: 1, seq: 0, loaded: false, anyLang: false, kind: 'books' }
 
 const readOwned = source => {
     const id = books.find(x => x.source === source)?.id
@@ -957,12 +994,14 @@ const readOwned = source => {
 }
 
 const storeCard = b => {
-    const btn = h('button', { class: `get-btn${b.owned ? ' owned' : ''}`, type: 'button' }, b.owned ? 'Read' : 'Get')
+    const open = isAudio(b) ? 'Listen' : 'Read'
+    const btn = h('button', { class: `get-btn${b.owned ? ' owned' : ''}`, type: 'button' }, b.owned ? open : 'Get')
     const wiki = b.source.startsWith('wikisource:')
     const cover = h('div', { class: 'cover' })
     if (wiki) cover.append(genCover(b)) // Wikisource has no covers
     else {
-        const img = h('img', { src: `/api/store/${b.id}/cover`, alt: '', loading: 'lazy', decoding: 'async' })
+        const src = isAudio(b) ? `https://archive.org/services/img/${encodeURIComponent(b.id)}` : `/api/store/${b.id}/cover`
+        const img = h('img', { src, alt: '', loading: 'lazy', decoding: 'async' })
         img.addEventListener('error', () => cover.replaceChildren(genCover(b)), { once: true })
         cover.append(img)
     }
@@ -971,11 +1010,11 @@ const storeCard = b => {
         btn.disabled = true
         btn.textContent = 'Adding…'
         try {
-            const meta = await api(wiki ? '/api/store/wikisource' : `/api/store/${b.id}`, { method: 'POST',
-                body: JSON.stringify({ title: b.title, author: b.author, language: b.language, lang: b.language, page: b.id }) })
+            const meta = await api(isAudio(b) ? '/api/store/audio' : wiki ? '/api/store/wikisource' : `/api/store/${b.id}`, { method: 'POST',
+                body: JSON.stringify({ id: b.id, title: b.title, author: b.author, language: b.language, lang: b.language, page: b.id }) })
             books = [meta, ...books.filter(x => x.id !== meta.id)]
             b.owned = true
-            btn.textContent = 'Read'
+            btn.textContent = open
             btn.classList.add('owned')
             toast(`Added “${meta.title}” to your library`)
         } catch (e) {
@@ -996,7 +1035,8 @@ const searchStore = async reset => {
     const seq = ++storeState.seq
     status.textContent = reset ? 'Loading…' : ''
     more.hidden = true
-    const load = () => api(`/api/store?${new URLSearchParams({ q: storeState.q, lang: storeState.anyLang ? '' : storeState.lang, page: storeState.page })}`)
+    const audio = storeState.kind === 'audio'
+    const load = () => api(`/api/store${audio ? '/audio' : ''}?${new URLSearchParams({ q: storeState.q, lang: storeState.anyLang ? '' : storeState.lang, page: storeState.page })}`)
     try {
         let res = await load()
         // titles differ between languages (Don Quijote, Don Quixote): if nothing matches here, look in all of them
@@ -1010,10 +1050,10 @@ const searchStore = async reset => {
         more.hidden = !res.more
         const name = STORE_LANGS.find(([c]) => c === storeState.lang)?.[1]
         status.textContent = !storeList.children.length
-            ? (storeState.q ? `No books found for “${storeState.q}”.` : 'No books in this language yet.')
+            ? (storeState.q ? `No ${audio ? 'audiobooks' : 'books'} found for “${storeState.q}”.` : `No ${audio ? 'audiobooks' : 'books'} in this language yet.`)
             : storeState.anyLang && storeState.page === 1 ? `Nothing in ${name} for “${storeState.q}”. Showing all languages.`
             : !res.more && storeState.page === 1 && !storeState.q && res.books.length < 25
-                ? `Project Gutenberg has only a few books in ${name}.${['ru', 'ro'].includes(storeState.lang) ? ' Search by title or author to find more on Wikisource.' : ''}` : ''
+                ? audio ? `There are only a few free audiobooks in ${name}.` : `Project Gutenberg has only a few books in ${name}.${['ru', 'ro'].includes(storeState.lang) ? ' Search by title or author to find more on Wikisource.' : ''}` : ''
     } catch (e) {
         if (seq === storeState.seq) status.textContent = e.message
     }
@@ -1027,8 +1067,27 @@ const renderStoreLangs = () => $('#store-langs').replaceChildren(...STORE_LANGS.
         searchStore(true)
     } }, label)))
 
+const renderStoreKind = () => {
+    const audio = storeState.kind === 'audio'
+    for (const b of $('#store-kind').children) b.setAttribute('aria-checked', String(b.dataset.kind === storeState.kind))
+    $('#store-q').placeholder = audio ? 'Search audiobook titles and authors' : 'Search titles and authors'
+    $('#store-credit').textContent = audio
+        ? 'Free audiobooks from LibriVox and openly licensed recordings on the Internet Archive, streamed as you listen.'
+        : 'Public-domain books from Project Gutenberg, free to read and share.'
+}
+for (const b of $('#store-kind').children) b.addEventListener('click', () => {
+    storeState.kind = b.dataset.kind
+    store.set(userKey('storeKind'), storeState.kind)
+    renderStoreKind()
+    searchStore(true)
+})
+
 const openStore = () => {
     storeState.lang = store.get(userKey('storeLang'), 'en')
+    const kind = store.get(userKey('storeKind'), 'books')
+    if (kind !== storeState.kind) storeState.loaded = false
+    storeState.kind = kind
+    renderStoreKind()
     renderStoreLangs()
     $('#library').hidden = true
     storeEl.hidden = false
@@ -1049,6 +1108,163 @@ $('#store-q').addEventListener('input', e => {
 $('#store-more').addEventListener('click', () => { storeState.page++; searchStore(false) })
 $('#store-back').addEventListener('click', back)
 for (const id of ['#store-btn', '#empty-store']) $(id).addEventListener('click', openStore)
+
+// ---------- audiobook player ----------
+// The audio streams straight from the Internet Archive; the library keeps the chapter list and where you are.
+
+const playerEl = $('#player')
+const audio = $('#pl-audio')
+const seek = $('#pl-seek')
+let listening = null // audiobook being played
+let lastSave = 0
+let sleepAt = 0 // ms timestamp to pause at; -1 = at the end of this chapter
+let sleepIdx = 0
+const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75]
+const SLEEP = [0, 15, 30, 60, -1] // minutes; -1 = end of chapter
+
+const clock = t => {
+    t = Math.max(0, Math.floor(t || 0))
+    const hh = Math.floor(t / 3600), mm = Math.floor(t / 60) % 60, ss = String(t % 60).padStart(2, '0')
+    return hh ? `${hh}:${String(mm).padStart(2, '0')}:${ss}` : `${mm}:${ss}`
+}
+const trackUrl = (b, i) => `https://archive.org/download/${encodeURIComponent(b.archiveId)}/${b.tracks[i].name.split('/').map(encodeURIComponent).join('/')}`
+const listenedFraction = (b, track, position) => {
+    const total = b.tracks.reduce((a, t) => a + t.duration, 0)
+    if (!total) return track / b.tracks.length
+    return Math.min(1, (b.tracks.slice(0, track).reduce((a, t) => a + t.duration, 0) + position) / total)
+}
+
+const saveListening = () => {
+    if (!listening || !audio.src) return
+    const track = listening.track ?? 0
+    const ended = audio.ended && track === listening.tracks.length - 1
+    const at = audio.readyState ? audio.currentTime : listening.position ?? 0 // not loaded yet: keep the saved spot
+    const data = { track, position: Math.round(at * 10) / 10, lastOpened: Date.now(),
+        fraction: ended ? 1 : listenedFraction(listening, track, at) }
+    Object.assign(listening, data)
+    lastSave = Date.now()
+    patchBook(listening.id, data).catch(() => {})
+}
+
+const showPlaying = () => {
+    const playing = !audio.paused
+    $('#pl-play').replaceChildren(icon(playing ? 'pause' : 'play'))
+    $('#pl-play').setAttribute('aria-label', playing ? 'Pause' : 'Play')
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
+}
+const showTime = () => {
+    const d = audio.duration || listening?.tracks[listening.track]?.duration || 0
+    if (document.activeElement !== seek) seek.value = d ? audio.currentTime / d : 0
+    $('#pl-now').textContent = clock(audio.currentTime)
+    $('#pl-left').textContent = `−${clock(d - audio.currentTime)}`
+}
+
+const loadTrack = (i, at = 0, play = false) => {
+    const b = listening
+    b.track = i
+    b.position = at
+    audio.src = trackUrl(b, i)
+    audio.defaultPlaybackRate = audio.playbackRate = store.get('audioSpeed', 1)
+    const src = audio.src
+    if (at > 0) audio.addEventListener('loadedmetadata', () => { if (audio.src === src) audio.currentTime = at }, { once: true })
+    const title = b.tracks[i].title
+    $('#pl-chapter').textContent = `${title}${b.tracks.length > 1 ? ` · ${i + 1} of ${b.tracks.length}` : ''}`
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title, artist: b.author || '', album: b.title,
+        artwork: b.hasCover ? [{ src: new URL(`/api/books/${b.id}/cover`, location.href).href }] : [] })
+    showTime()
+    if (play) audio.play().catch(() => {})
+}
+const skipTrack = dir => {
+    const i = (listening?.track ?? 0) + dir
+    if (listening && i >= 0 && i < listening.tracks.length) loadTrack(i, 0, !audio.paused)
+}
+const setSleep = idx => {
+    sleepIdx = idx
+    const mins = SLEEP[idx]
+    sleepAt = mins === -1 ? -1 : mins ? Date.now() + mins * 60e3 : 0
+    $('#pl-sleep').textContent = mins === -1 ? 'Sleep: end of chapter' : mins ? `Sleep: ${mins} min` : 'Sleep timer'
+}
+const nudge = secs => { audio.currentTime = Math.max(0, Math.min((audio.duration || Infinity) - 1, audio.currentTime + secs)) }
+
+const openPlayer = id => {
+    const b = byId(id)
+    if (!b?.tracks?.length || listening) return
+    listening = b
+    $('#pl-cover').replaceChildren(coverEl(b))
+    $('#pl-title').textContent = b.title || 'Untitled'
+    $('#pl-author').textContent = b.author || ''
+    $('#pl-speed').textContent = `${store.get('audioSpeed', 1)}×`
+    $('#library').hidden = true
+    playerEl.hidden = false
+    scrollTo(0, 0)
+    pushLayer(closePlayer)
+    const finished = b.fraction >= 0.995
+    loadTrack(finished ? 0 : Math.min(b.track ?? 0, b.tracks.length - 1), finished ? 0 : b.position ?? 0)
+    showPlaying()
+}
+const closePlayer = () => {
+    saveListening()
+    audio.pause()
+    audio.removeAttribute('src')
+    audio.load()
+    listening = null
+    setSleep(0)
+    playerEl.hidden = true
+    $('#library').hidden = false
+    loadLibrary()
+}
+
+audio.addEventListener('play', showPlaying)
+audio.addEventListener('pause', () => { showPlaying(); saveListening() })
+audio.addEventListener('timeupdate', () => {
+    showTime()
+    if (sleepAt > 0 && Date.now() >= sleepAt) {
+        setSleep(0)
+        audio.pause()
+    }
+    if (Date.now() - lastSave > 15000) saveListening()
+})
+audio.addEventListener('ended', () => {
+    if (listening.track >= listening.tracks.length - 1) return saveListening() // the end of the book
+    const stop = sleepAt === -1
+    if (stop) setSleep(0)
+    loadTrack(listening.track + 1, 0, !stop) // after a sleep, pick up at the next chapter
+    if (stop) saveListening()
+})
+audio.addEventListener('error', () => { if (listening && audio.getAttribute('src')) toast("This chapter couldn't be played. Check your connection.") })
+
+$('#pl-back').addEventListener('click', back)
+$('#pl-play').addEventListener('click', () => audio.paused ? audio.play().catch(e => toast(e.message)) : audio.pause())
+$('#pl-rew').addEventListener('click', () => nudge(-15))
+$('#pl-fwd').addEventListener('click', () => nudge(30))
+$('#pl-prev').addEventListener('click', () => audio.currentTime > 5 ? nudge(-audio.currentTime) : skipTrack(-1))
+$('#pl-next').addEventListener('click', () => skipTrack(1))
+seek.addEventListener('change', () => { if (audio.duration) audio.currentTime = seek.valueAsNumber * audio.duration })
+$('#pl-speed').addEventListener('click', () => {
+    const speed = SPEEDS[(SPEEDS.indexOf(store.get('audioSpeed', 1)) + 1) % SPEEDS.length]
+    store.set('audioSpeed', speed)
+    audio.defaultPlaybackRate = audio.playbackRate = speed
+    $('#pl-speed').textContent = `${speed}×`
+})
+$('#pl-sleep').addEventListener('click', () => setSleep((sleepIdx + 1) % SLEEP.length))
+$('#pl-chapters').addEventListener('click', () => {
+    const list = $('#toc-list')
+    list.replaceChildren(...listening.tracks.map((t, i) => h('li', {},
+        h('button', { type: 'button', style: '--depth:0', 'aria-current': String(i === listening.track),
+            onclick: () => { closeSheet(); loadTrack(i, 0, true) } }, t.title))))
+    openSheet($('#sheet-toc'))
+    setTimeout(() => list.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'center' }), 340)
+})
+if ('mediaSession' in navigator) {
+    const on = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn) } catch {} }
+    on('play', () => audio.play())
+    on('pause', () => audio.pause())
+    on('seekbackward', () => nudge(-15))
+    on('seekforward', () => nudge(30))
+    on('previoustrack', () => skipTrack(-1))
+    on('nexttrack', () => skipTrack(1))
+    on('seekto', e => { audio.currentTime = e.seekTime })
+}
 
 // ---------- install to home screen ----------
 

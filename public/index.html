@@ -29,6 +29,10 @@
   <symbol id="i-mark" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 21h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M5 4.5h3.2v15H5zM9.8 4.5H13v15H9.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.6 6.2l3-.8 3.4 13.2-3 .8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10H6.5A1.5 1.5 0 005 11.5v8A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5v-8a1.5 1.5 0 00-1.5-1.5h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18.5 5.5v13L9 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5.5 5.5v13L15 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -107,13 +111,44 @@
       <button id="store-back" class="icon-btn" type="button" aria-label="Back to library"><svg class="ic"><use href="#i-back"/></svg></button>
       <h1 id="store-title">Free books</h1>
     </div>
+    <div id="store-kind" class="seg store-kind" role="radiogroup" aria-label="Kind of book">
+      <button type="button" role="radio" data-kind="books" aria-checked="true">Books</button>
+      <button type="button" role="radio" data-kind="audio" aria-checked="false">Audiobooks</button>
+    </div>
     <input id="store-q" class="search" type="search" placeholder="Search titles and authors" aria-label="Search free books" autocomplete="off" enterkeyhint="search">
     <div id="store-langs" class="chips" role="radiogroup" aria-label="Book language"></div>
   </header>
   <p id="store-status" class="store-status" aria-live="polite"></p>
   <ul id="store-list" class="shelf"></ul>
   <button id="store-more" class="btn btn-soft store-more" type="button" hidden>Show more</button>
-  <p class="store-credit">Public-domain books from Project Gutenberg, free to read and share.</p>
+  <p id="store-credit" class="store-credit">Public-domain books from Project Gutenberg, free to read and share.</p>
+</main>
+
+<!-- Audiobook player -->
+<main id="player" class="screen player" hidden aria-labelledby="pl-title">
+  <div class="player-top">
+    <button id="pl-back" class="icon-btn" type="button" aria-label="Back to library"><svg class="ic"><use href="#i-back"/></svg></button>
+    <button id="pl-chapters" class="icon-btn" type="button" aria-label="Chapters"><svg class="ic"><use href="#i-toc"/></svg></button>
+  </div>
+  <div id="pl-cover" class="pl-cover"></div>
+  <h1 id="pl-title"></h1>
+  <p id="pl-author" class="pl-author"></p>
+  <p id="pl-chapter" class="pl-chapter"></p>
+  <input id="pl-seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in chapter">
+  <div class="pl-times"><span id="pl-now">0:00</span><span id="pl-left">0:00</span></div>
+  <div class="pl-controls">
+    <button id="pl-prev" class="icon-btn" type="button" aria-label="Previous chapter"><svg class="ic"><use href="#i-prev"/></svg></button>
+    <button id="pl-rew" class="icon-btn pl-skip" type="button" aria-label="Back 15 seconds">−15</button>
+    <button id="pl-play" class="pl-play" type="button" aria-label="Play"><svg class="ic"><use href="#i-play"/></svg></button>
+    <button id="pl-fwd" class="icon-btn pl-skip" type="button" aria-label="Forward 30 seconds">+30</button>
+    <button id="pl-next" class="icon-btn" type="button" aria-label="Next chapter"><svg class="ic"><use href="#i-next"/></svg></button>
+  </div>
+  <div class="pl-extra">
+    <button id="pl-speed" class="btn btn-soft" type="button" aria-label="Playback speed">1×</button>
+    <button id="pl-sleep" class="btn btn-soft" type="button">Sleep timer</button>
+  </div>
+  <p class="store-credit">Streamed from the Internet Archive as you listen.</p>
+  <audio id="pl-audio" preload="metadata"></audio>
 </main>
 
 <!-- Reader -->

@@ -216,6 +216,27 @@ button { cursor: pointer; }
 .get-btn.owned { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .get-btn:disabled { opacity: .7; }
 .store-more { display: flex; margin: 28px auto 0; }
+.store-kind { --s-bg: var(--surface); --s-fg: var(--ink); margin-top: 10px; align-self: flex-start; width: max-content; }
+
+/* ---------- Audiobook player ---------- */
+.player {
+  display: flex; flex-direction: column; align-items: center; max-width: 520px; margin: 0 auto; text-align: center;
+  padding: calc(var(--top) + 8px) max(16px, env(safe-area-inset-right)) calc(var(--bottom) + 24px) max(16px, env(safe-area-inset-left));
+}
+.player-top { display: flex; justify-content: space-between; align-self: stretch; margin: 0 -10px 8px; }
+.pl-cover .cover { width: min(62vw, 260px); aspect-ratio: 1; border-radius: 10px; }
+.player h1 { margin: 22px 0 4px; font: 600 24px/1.2 var(--read); font-variation-settings: "opsz" 72; }
+.pl-author { margin: 0; color: var(--muted); }
+.pl-chapter { margin: 14px 0 10px; font-weight: 600; min-height: 1.45em; }
+.player input[type=range] { margin: 0; }
+.pl-times { display: flex; justify-content: space-between; align-self: stretch; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pl-controls { display: flex; align-items: center; gap: 10px; margin: 18px 0 22px; }
+.pl-skip { font-weight: 700; font-size: 15px; width: 52px; height: 52px; border-radius: 26px; }
+.pl-play { display: grid; place-items: center; width: 72px; height: 72px; border: 0; border-radius: 36px; background: var(--ink); color: var(--bg); }
+.pl-play .ic { width: 32px; height: 32px; }
+.pl-play:active { transform: scale(.96); }
+.pl-extra { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#pl-speed { min-width: 64px; justify-content: center; padding: 0 14px; }
 .store-credit { margin: 32px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
 
 /* ---------- Sign in ---------- */

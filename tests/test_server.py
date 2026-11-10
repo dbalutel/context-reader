@@ -348,6 +348,67 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(bad, [400, 400, 400])
         self.assertEqual(c.req('GET', f'/api/books/{meta["id"]}/file')[1], b'PK\x03\x04 ws epub')
 
+    def test_audio_search_and_tracks_parse_the_archive(self):
+        search = json.dumps({'response': {'numFound': 30, 'docs': [
+            {'identifier': 'white_nights_librivox', 'title': 'Белые ночи', 'creator': ['Fyodor Dostoevsky'], 'language': 'rus'},
+            {'identifier': '../evil', 'title': 'skipped'}]}}).encode()
+        meta = json.dumps({'metadata': {'title': 'Белые ночи', 'creator': 'Fyodor Dostoevsky', 'language': ['rus']}, 'files': [
+            {'name': '10-morning.mp3', 'format': 'VBR MP3', 'source': 'original', 'length': '352.67'},
+            {'name': '10-morning_64kb.mp3', 'format': '64Kbps MP3', 'title': 'Morning', 'length': '05:52'},
+            {'name': '2-night_64kb.mp3', 'format': '64Kbps MP3', 'length': '1:02:03'},
+            {'name': 'cover.jpg', 'format': 'JPEG'}]}).encode()
+        urls = []
+        orig = server.http_get
+        server.http_get = lambda url, timeout=20: urls.append(url) or io.BytesIO(search if 'advancedsearch' in url else meta)
+        server._store_cache.clear()
+        try:
+            found = server.audio_search('ночи) OR collection:*', 'ru', 1)
+            tracks, info = server.audio_tracks('white_nights_librivox')
+        finally:
+            server.http_get = orig
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(urls[0]).query)['q'][0]
+        self.assertIn('language:(rus OR Russian)', query)
+        self.assertTrue(query.endswith('AND (title:ночи OR creator:ночи) AND (title:or OR creator:or) AND (title:collection OR creator:collection)'),
+                        'only words reach the search syntax')
+        self.assertEqual(found, {'more': True, 'books': [{'id': 'white_nights_librivox', 'source': 'archive:white_nights_librivox',
+                                 'kind': 'audio', 'title': 'Белые ночи', 'author': 'Fyodor Dostoevsky', 'language': 'ru'}]})
+        self.assertEqual(tracks, [{'name': '2-night_64kb.mp3', 'title': '2-night_64kb', 'duration': 3723.0},
+                                  {'name': '10-morning_64kb.mp3', 'title': 'Morning', 'duration': 352.0}],
+                         'the 64 kbps copies, in natural order')
+        self.assertEqual(info, {'title': 'Белые ночи', 'author': 'Fyodor Dostoevsky', 'language': 'ru'})
+
+    def test_audiobooks_in_library(self):
+        c = self.ann
+        tracks = [{'name': '1.mp3', 'title': 'One', 'duration': 60.0}, {'name': '2.mp3', 'title': 'Two', 'duration': 30.0}]
+        fetched = []
+        orig = server.audio_search, server.audio_tracks, server.audio_cover
+        server.audio_search = lambda q, lang, page: {'more': False, 'books': [
+            {'id': 'onegin', 'source': 'archive:onegin', 'kind': 'audio', 'title': 'Онегин', 'author': 'Пушкин', 'language': 'ru'}]}
+        server.audio_tracks = lambda ident: fetched.append(ident) or (tracks, {'title': 'Онегин', 'author': 'Пушкин', 'language': 'ru'})
+        server.audio_cover = lambda ident: b'\xff\xd8 jpeg'
+        try:
+            _, before, _ = c.req('GET', '/api/store/audio?lang=ru')
+            code, meta, _ = c.req('POST', '/api/store/audio', {'id': 'onegin'})
+            code2, again, _ = c.req('POST', '/api/store/audio', {'id': 'onegin'})
+            _, after, _ = c.req('GET', '/api/store/audio?lang=ru')
+            bad = [c.req('POST', '/api/store/audio', {'id': i})[0] for i in ('', '../x', 'a/b', 'x' * 101)]
+            bad.append(c.req('GET', '/api/store/audio?lang=xx')[0])
+        finally:
+            server.audio_search, server.audio_tracks, server.audio_cover = orig
+        self.assertEqual(([b['owned'] for b in before['books']], [b['owned'] for b in after['books']]), ([False], [True]))
+        self.assertEqual(code, 201)
+        self.assertEqual((meta['kind'], meta['source'], meta['archiveId'], meta['title'], meta['language'], meta['tracks'], meta['hasCover']),
+                         ('audio', 'archive:onegin', 'onegin', 'Онегин', 'ru', tracks, True))
+        self.assertEqual((code2, again['id'], fetched), (200, meta['id'], ['onegin']), 'adding twice returns the same audiobook')
+        self.assertEqual(bad, [400] * 5)
+        book = f'/api/books/{meta["id"]}'
+        self.assertEqual(c.req('GET', book + '/cover')[1], b'\xff\xd8 jpeg')
+        self.assertEqual(c.req('GET', book + '/file')[0], 404, 'the audio is not on this server')
+        _, patched, _ = c.req('PATCH', book, {'track': 1, 'position': 12.5, 'fraction': 0.8})
+        self.assertEqual((patched['track'], patched['position'], patched['fraction']), (1, 12.5, 0.8))
+        self.assertEqual(c.req('DELETE', book)[0], 204)
+        self.assertEqual(c.req('GET', book)[0], 404)
+
     def test_clean_patch_types(self):
         self.assertEqual(server.clean_patch({'fraction': True, 'hasCover': 1, 'cfi': None}), {'cfi': None})
 

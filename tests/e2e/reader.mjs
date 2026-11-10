@@ -125,6 +125,24 @@ ok(!!selected, `selected a word on the page: ${selected}`)
 await page.waitForSelector('#lk-pill:not([hidden])', { timeout: 3000 }).catch(() => {})
 await shot('06-pill')
 ok(await page.$('#lk-pill:not([hidden])') !== null, 'Translate pill appears after selection')
+const near = () => page.evaluate(() => {
+    const doc = document.querySelector('foliate-view').renderer.getContents()[0].doc
+    const f = doc.defaultView.frameElement.getBoundingClientRect()
+    const s = doc.getSelection().getRangeAt(0).getBoundingClientRect()
+    const p = document.querySelector('#lk-pill').getBoundingClientRect()
+    const sel = { top: f.top + s.top, bottom: f.top + s.bottom, x: f.left + (s.left + s.right) / 2 }
+    const below = p.top - sel.bottom, above = sel.top - p.bottom
+    return { ok: ((below >= 20 && below <= 120) || (above >= 80 && above <= 160)) && Math.abs((p.left + p.right) / 2 - sel.x) < innerWidth / 2,
+        below: Math.round(below), above: Math.round(above) }
+})
+const pillPos = await near()
+ok(pillPos.ok, `pill sits next to the selection, clear of the system menu (${JSON.stringify(pillPos)})`)
+// the page shifting under the selection (iOS does this) keeps the pill instead of hiding it
+const relocated = page.evaluate(() => new Promise(res => document.querySelector('foliate-view').addEventListener('relocate', res, { once: true })))
+await page.evaluate(() => { const { renderer } = document.querySelector('foliate-view'); renderer.scrollToAnchor(renderer.getContents()[0].doc.getSelection().getRangeAt(0), true) })
+await relocated
+await wait(100)
+ok(await page.$('#lk-pill:not([hidden])') !== null && (await near()).ok, 'pill stays by the selection after the page relocates')
 await page.click('#lk-pill')
 await page.waitForFunction(() => document.querySelector('#lk-credit').textContent !== '' || !document.querySelector('#lk-error').hidden, { timeout: 20000 })
 await wait(600)
@@ -152,8 +170,10 @@ const selectPhrase = skip => page.evaluate(skip => {
     while ((n = walker.nextNode())) {
         if (!n.parentElement.closest('p')) continue
         const m = /\b[a-z]{3,} [a-z]{3,} [a-z]{3,}\b/.exec(n.data)
-        if (m && seen++ >= skip) {
-            const r = doc.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length)
+        if (!m) continue
+        const r = doc.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length)
+        const x = doc.defaultView.frameElement.getBoundingClientRect().left + r.getBoundingClientRect().left
+        if (x > 0 && x < innerWidth - 40 && seen++ >= skip) { // on the current page, as a long-press would be
             doc.getSelection().removeAllRanges(); doc.getSelection().addRange(r)
             return m[0]
         }
@@ -233,11 +253,13 @@ ok(para.tr.includes('\n') && para.trLines === 'pre-line', 'translation keeps the
 await closeSheetIfOpen()
 
 // inline formatting (italics) survives in the original
-const italic = await page.evaluate(() => {
-    const { doc } = document.querySelector('foliate-view').renderer.getContents()[0]
+const italic = await page.evaluate(async () => {
+    const { renderer } = document.querySelector('foliate-view')
+    const { doc } = renderer.getContents()[0]
     const em = [...doc.querySelectorAll('p i, p em')].find(e => e.textContent.trim().length > 2)
     if (!em) return null
     const r = doc.createRange(); r.selectNodeContents(em.closest('p'))
+    await renderer.scrollToAnchor(r) // turn to its page first, as a reader would
     doc.getSelection().removeAllRanges(); doc.getSelection().addRange(r)
     return em.textContent
 })
@@ -410,6 +432,51 @@ await shot('19c-store-reading')
 ok(await page.$eval('#store', e => e.hidden), 'Read opens the book (store closed underneath)')
 await back()
 ok(await page.$eval('#library', e => !e.hidden), 'back from the book returns to the library')
+
+// audiobooks: LibriVox and openly licensed recordings on the Internet Archive, streamed from there
+await page.click('#store-btn')
+await page.$eval('#store-q', e => { e.value = ''; e.dispatchEvent(new Event('input', { bubbles: true })) }) // still "Faust" from above
+await wait(700)
+await page.evaluate(() => document.querySelector('#store-kind [data-kind=audio]').click())
+await page.evaluate(() => [...document.querySelectorAll('#store-langs button')].find(b => b.textContent === 'Русский').click())
+await page.waitForFunction(() => document.querySelectorAll('#store-list .store-book').length >= 10
+    && [...document.querySelectorAll('#store-list .b-title')].some(e => /[а-яё]/i.test(e.textContent)), { timeout: 30000 })
+await wait(1500)
+await shot('23-store-audio')
+ok(true, 'Audiobooks in Russian list Russian recordings')
+await page.type('#store-q', 'онегин')
+await wait(700) // search debounce: Onegin is in the unfiltered list too
+await page.waitForFunction(() => document.querySelector('#store-status').textContent !== 'Loading…' && document.querySelectorAll('#store-list .store-book').length < 10, { timeout: 30000 })
+const audioCard = () => [...document.querySelectorAll('#store-list .store-book')].find(c => /Онегин/.test(c.querySelector('.b-title').textContent))?.querySelector('.get-btn')
+await page.waitForFunction(audioCard, { timeout: 30000 })
+await page.evaluateHandle(audioCard).then(btn => btn.click())
+await page.waitForFunction(() => [...document.querySelectorAll('#store-list .get-btn')].some(b => b.textContent === 'Listen'), { timeout: 60000 })
+const onegin = await page.evaluate(async () => (await (await fetch('/api/books')).json()).find(b => b.kind === 'audio'))
+ok(onegin?.tracks?.length > 3 && onegin.language === 'ru' && onegin.hasCover, `added with ${onegin?.tracks?.length} chapters and a cover, no audio stored`)
+await page.evaluateHandle(audioCard).then(btn => btn.click())
+await page.waitForSelector('#player:not([hidden])', { timeout: 5000 })
+ok(await page.$eval('#store', e => e.hidden), 'Listen opens the player (store closed underneath)')
+await page.click('#pl-play')
+await page.waitForFunction(() => document.querySelector('#pl-audio').currentTime > 2, { timeout: 45000 })
+await page.click('#pl-speed')
+const playing = await page.evaluate(() => ({ src: document.querySelector('#pl-audio').currentSrc, rate: document.querySelector('#pl-audio').playbackRate,
+    chapter: document.querySelector('#pl-chapter').textContent, session: navigator.mediaSession?.metadata?.album }))
+console.log('playing:', playing)
+ok(playing.src.startsWith('https://archive.org/download/') && playing.rate === 1.25 && playing.session === onegin.title,
+    'plays straight from the Internet Archive, at 1.25×, with lock-screen info')
+await page.click('#pl-next')
+await page.waitForFunction(() => document.querySelector('#pl-audio').currentTime > 1, { timeout: 45000 })
+await shot('24-player')
+await back()
+const heard = await page.evaluate(async id => (await (await fetch(`/api/books/${id}`)).json()), onegin.id)
+ok(heard.track === 1 && heard.position > 0 && heard.fraction > 0, `listening position saved (chapter ${heard.track + 1}, ${heard.position}s)`)
+ok(await page.$eval('#continue .c-label', e => e.textContent) === 'Continue listening', 'library shows Continue listening')
+await page.click('#continue .continue-card')
+await page.waitForFunction(p => document.querySelector('#pl-audio').readyState >= 1 && Math.abs(document.querySelector('#pl-audio').currentTime - p) < 1,
+    { timeout: 30000 }, heard.position)
+ok(/2 of/.test(await page.$eval('#pl-chapter', e => e.textContent)), 'reopening resumes in the same chapter at the same second')
+await page.evaluate(() => localStorage.removeItem('audioSpeed'))
+await back()
 }
 
 // --- a second account has its own empty library and can't reach Ann's books
