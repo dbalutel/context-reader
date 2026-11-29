@@ -160,12 +160,26 @@ pub fn router(app: AppState) -> Router {
 }
 
 async fn handle(State(app): State<AppState>, ConnectInfo(peer): ConnectInfo<SocketAddr>, request: Request) -> Response {
+    let cancellable = is_lookup(request.uri().path());
+    let log_requests = app.config.log_requests.then(|| format!("{} {}", request.method(), request.uri()));
     let (parts, body) = request.into_parts();
-    let response = dispatch(&app, peer, &parts, body).await.unwrap_or_else(IntoResponse::into_response);
-    if app.config.log_requests {
-        eprintln!("{} \"{} {}\" {}", peer.ip(), parts.method, parts.uri, response.status().as_u16());
+    let work = async move { dispatch(&app, peer, &parts, body).await };
+    // When the browser disconnects, this function is dropped. Lookups should stop then, but anything else, such as
+    // adding a book, has to finish, so it runs in its own task.
+    let result = if cancellable {
+        work.await
+    } else {
+        tokio::spawn(work).await.unwrap_or_else(|e| Err(AppError::Internal(e.to_string())))
+    };
+    let response = result.unwrap_or_else(IntoResponse::into_response);
+    if let Some(request) = log_requests {
+        eprintln!("{} \"{request}\" {}", peer.ip(), response.status().as_u16());
     }
     response
+}
+
+fn is_lookup(path: &str) -> bool {
+    path.split('/').filter(|segment| !segment.is_empty()).eq(["api", "lookup"])
 }
 
 async fn dispatch(app: &AppState, peer: SocketAddr, request: &Parts, body: Body) -> Reply {

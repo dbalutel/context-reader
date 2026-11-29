@@ -200,7 +200,8 @@ sends, including its URL, version and beta headers, and body.
 **Streaming to the browser:** keep `application/x-ndjson`, with one `partial`, `result` or `error` object per line.
 Skip repeated partials. A cached answer sends only `result`. Non-streaming requests still return one JSON response.
 
-**Cancellation:** when the browser disconnects from a streaming lookup, close the Claude request within 1 second,
+**Cancellation:** only lookups stop when the browser disconnects. As in Python, everything else, such as adding a
+store book, finishes. When the browser disconnects from a lookup, close the Claude request within 1 second,
 including before the first partial. Don't cache an unfinished answer. This is a small, intentional improvement on
 Python, which only notices on its next write. The shared test covers cancellation after a partial; the test for
 cancellation before the first partial runs on Rust only. Both use the fake Claude server to detect the closed

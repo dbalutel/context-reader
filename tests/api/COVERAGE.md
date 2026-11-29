@@ -1,7 +1,8 @@
 # Where the original Python tests went
 
 The 39 tests in `tests/test_{accounts,lookup,server}.py` use `server.py` directly. The shared tests in this folder
-cover the same behavior through HTTP, commands and data files, on either server. "Rust" marks a Rust unit
+cover the same behavior through HTTP, commands and data files, on either server. The shared tests
+also cover more than the originals did. "Rust" marks a Rust unit
 test for details that the shared tests can't check as closely.
 
 | Original test | Now covered by |

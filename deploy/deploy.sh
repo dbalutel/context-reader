@@ -21,25 +21,40 @@ tests/run.sh
 # cargo-zigbuild runs Zig through .venv's Python. glibc 2.35 is older than Ubuntu 24.04's, so it runs there.
 PATH="$PWD/.venv/bin:$PATH" cargo zigbuild --release --locked --target "$TARGET.2.35"
 
-# upload next to the running program, then swap them in one step
+# Upload next to what's running. The server switches to the new program first. Only if it works does public/ change.
 rsync -az "target/$TARGET/release/context-reader" "$HOST:$APP/context-reader.new"
-rsync -az --delete public/ "$HOST:$APP/public/"
+rsync -az --delete public/ "$HOST:$APP/public.new/"
 if ! ssh "$HOST" bash -s <<REMOTE
+main() {
 set -euo pipefail
 cd $APP
-cp -p context-reader context-reader.previous
+healthy() {
+    systemctl is-active --quiet context-reader && curl -fsS --max-time 5 http://127.0.0.1:8095/api/config
+}
+# only a program that works may become the backup
+if healthy >/dev/null; then cp -p context-reader context-reader.previous; fi
 mv -f context-reader.new context-reader
-sudo systemctl restart context-reader
+sudo systemctl restart context-reader || true
 sleep 2
-systemctl is-active context-reader
-curl -fsS --max-time 5 http://127.0.0.1:8095/api/config
+if healthy; then
+    rsync -a --delete public.new/ public/
+    return 0
+fi
+if [ -e context-reader.previous ]; then
+    cp -p context-reader.previous context-reader.new
+    mv -f context-reader.new context-reader
+    sudo systemctl restart context-reader || true
+    sleep 2
+    if healthy >/dev/null; then echo "The new version doesn't work, so the server went back to the previous one." >&2; fi
+fi
+return 1
+}
+main </dev/null
 REMOTE
 then
     echo >&2
-    echo "The new version may not be running. See what happened:" >&2
-    echo "  ssh $HOST 'sudo journalctl -u context-reader -n 30 --no-pager'" >&2
-    echo "If the swap happened, go back to the previous program (public/ stays new):" >&2
-    echo "  ssh $HOST 'cd $APP && cp -p context-reader.previous context-reader.new && mv -f context-reader.new context-reader && sudo systemctl restart context-reader'" >&2
+    echo "The deploy failed. Check that the site works, and see what happened:" >&2
+    echo "  ssh $HOST 'systemctl is-active context-reader; sudo journalctl -u context-reader -n 30 --no-pager'" >&2
     exit 1
 fi
 echo

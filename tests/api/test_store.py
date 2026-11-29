@@ -4,6 +4,7 @@ import gzip
 import io
 import json
 import os
+import socket
 import time
 from urllib.parse import quote
 
@@ -175,6 +176,33 @@ class StoreTest(ApiTest):
             302, [], {'Location': f'{self.fakes.url}/gutenberg/files/8.epub'})
         self.pages['gutenberg', '/files/8.epub'] = EPUB
         self.assertEqual(self.client.req('POST', '/api/store/8', {})[0], 201)
+
+    def post_and_hang_up(self, path, body):
+        """What happens when a phone locks, or Cloudflare gives up after 100 seconds."""
+        data, host = json.dumps(body).encode(), self.server.base.removeprefix('http://')
+        with socket.create_connection(tuple(host.split(':'))) as sock:
+            sock.sendall(f'POST {path} HTTP/1.1\r\nHost: {host}\r\nCookie: {self.client.cookie}\r\n'
+                         f'Content-Length: {len(data)}\r\n\r\n'.encode() + data)
+            time.sleep(0.5)
+
+    def test_adding_finishes_after_the_browser_disconnects(self):
+        self.start()
+        slow = Response(200, [b'PK\x03\x04', 1.5, b' epub'])
+        self.pages['gutenberg', '/cache/epub/11/pg11-images-3.epub'] = slow
+        self.pages['wsexport', '/'] = slow
+        self.pages['archive', '/metadata/onegin'] = Response(200, [b'{"files": ', 1.5, b'[{"name": "1.mp3"}]}'])
+        self.post_and_hang_up('/api/store/11', {'title': 'Alice'})
+        self.post_and_hang_up('/api/store/wikisource', {'lang': 'ru', 'page': 'Hamlet'})
+        self.post_and_hang_up('/api/store/audio', {'id': 'onegin'})
+        expected = {'gutenberg:11', 'wikisource:ru:Hamlet', 'archive:onegin'}
+        deadline = time.time() + 6
+        while time.time() < deadline:
+            books = {b['source']: b for b in self.client.req('GET', '/api/books')[1]}
+            if set(books) == expected:
+                break
+            time.sleep(0.1)
+        self.assertEqual(set(books), expected)
+        self.assertEqual(self.client.req('GET', f'/api/books/{books["gutenberg:11"]["id"]}/file')[1], b'PK\x03\x04 epub')
 
     # ---------- Gutenberg's mirror ----------
 

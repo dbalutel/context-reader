@@ -98,7 +98,8 @@ problem, it starts Python again.
 
 ```bash
 ssh vps bash -s <<'REMOTE'
-set -euo pipefail
+main() {
+set -eEuo pipefail
 data=/var/lib/context-reader
 backup=/var/backups/context-reader-$(date +%Y%m%d-%H%M%S)
 sudo systemctl stop context-reader
@@ -119,9 +120,24 @@ sleep 2
 systemctl is-active context-reader
 curl -fsS http://127.0.0.1:8095/api/config; echo
 echo "switched; JSON backup: $backup"
+}
+main </dev/null
 REMOTE
 curl -fsS https://reader.balu.party/api/config
 ```
+
+**If your connection drops**, the site may be down. The script never starts unless all of it has arrived, but it can
+stop partway. Reconnect and see which service is installed and whether it's running:
+
+```bash
+ssh vps 'grep ^ExecStart= /etc/systemd/system/context-reader.service; systemctl is-active context-reader'
+```
+
+- **Python service, not running:** run `ssh vps 'sudo systemctl start context-reader'`. The old frontend may already have
+  been replaced, so if the script printed "FAILED WHILE INSTALLING" or you aren't sure, use Roll back instead.
+- **Rust service, not running, or you aren't sure:** use Roll back below. It's always safe, because it uses its own copy
+  of the old code and frontend.
+- **Rust service, running:** check it as in step 5.
 
 `/api/config` must show `"ai":true`, `"signups":false` and `"passkeys":true`.
 
@@ -142,6 +158,7 @@ This keeps the current data, including everything saved since the switch:
 
 ```bash
 ssh vps bash -s <<'REMOTE'
+main() {
 set -euo pipefail
 sudo systemctl stop context-reader
 sudo install -m 644 /srv/context-reader-python/rollback.service /etc/systemd/system/context-reader.service
@@ -150,8 +167,12 @@ sudo systemctl start context-reader
 sleep 2
 systemctl is-active context-reader
 curl -fsS http://127.0.0.1:8095/api/config; echo
+}
+main </dev/null
 REMOTE
 ```
+
+If your connection drops, reconnect and run it again: every step is safe to repeat.
 
 Then repeat step 5. While rolled back, manage accounts with the Python server. Passkeys added on Rust work too:
 

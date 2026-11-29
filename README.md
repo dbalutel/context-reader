@@ -108,7 +108,7 @@ Passwords are hashed with scrypt; sessions are a long-lived HttpOnly cookie (one
 
 **The first switch from Python to Rust has its own steps: [deploy/CUTOVER.md](deploy/CUTOVER.md).** Until then, `deploy.sh` refuses to run.
 
-Updates: `./deploy/deploy.sh vps` runs `tests/run.sh`, builds the program for the server's CPU, uploads it with `public/`, swaps it in, restarts the service and checks that it answers. Nothing is built on the server. The previous program is kept as `/srv/context-reader/context-reader.previous`, and if the restart fails, the script shows how to go back. Data is never touched by deploys.
+Updates: `./deploy/deploy.sh vps` runs `tests/run.sh`, builds the program for the server's CPU, uploads it with `public/`, swaps it in, restarts the service and checks that it answers. If it doesn't, the server goes back to the last working program (`/srv/context-reader/context-reader.previous`) and `public/` stays as it was. Nothing is built on the server. Data is never touched by deploys.
 
 How the VPS (Ubuntu 24.04, `ssh vps`) is set up:
 
