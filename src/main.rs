@@ -2,10 +2,12 @@
 #![cfg_attr(test, allow(dead_code))]
 
 mod accounts;
+mod claude;
 mod cli;
 mod config;
 mod http;
 mod library;
+mod lookup;
 mod passkeys;
 mod storage;
 mod text;
@@ -38,6 +40,8 @@ fn run(config: Config, args: &[&str]) -> Result<(), Box<dyn Error>> {
 
 #[tokio::main]
 async fn serve(config: Config) -> Result<(), Box<dyn Error>> {
+    // reqwest needs this before its first client is made; it only fails if it's already set
+    let _ = rustls::crypto::ring::default_provider().install_default();
     for folder in ["books", "covers"] {
         std::fs::create_dir_all(config.data.join(folder))?;
     }
@@ -49,7 +53,7 @@ async fn serve(config: Config) -> Result<(), Box<dyn Error>> {
         config.data.display(),
         config.api_key.is_some()
     );
-    let app = http::router(http::App::new(config));
+    let app = http::router(http::App::new(config)?);
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await?;
     Ok(())
 }

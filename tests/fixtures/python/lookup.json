@@ -1,0 +1,7524 @@
+{
+ "clean_text": [
+  [
+   "",
+   3,
+   ""
+  ],
+  [
+   "",
+   1001,
+   ""
+  ],
+  [
+   "  a  b ",
+   3,
+   "a b"
+  ],
+  [
+   "  a  b ",
+   1001,
+   "a b"
+  ],
+  [
+   "a\r\nb",
+   3,
+   "a\nb"
+  ],
+  [
+   "a\r\nb",
+   1001,
+   "a\nb"
+  ],
+  [
+   "a\rb",
+   3,
+   "ab"
+  ],
+  [
+   "a\rb",
+   1001,
+   "ab"
+  ],
+  [
+   "a\n\n\n\nb",
+   3,
+   "a\n\n"
+  ],
+  [
+   "a\n\n\n\nb",
+   1001,
+   "a\n\nb"
+  ],
+  [
+   "\n\n a \n\n",
+   3,
+   "a"
+  ],
+  [
+   "\n\n a \n\n",
+   1001,
+   "a"
+  ],
+  [
+   "a\t\u000b\f\u001c  　b",
+   3,
+   "a b"
+  ],
+  [
+   "a\t\u000b\f\u001c  　b",
+   1001,
+   "a b"
+  ],
+  [
+   " \n \n \n x",
+   3,
+   "x"
+  ],
+  [
+   " \n \n \n x",
+   1001,
+   "x"
+  ],
+  [
+   "a b​c",
+   3,
+   "a b"
+  ],
+  [
+   "a b​c",
+   1001,
+   "a b​c"
+  ],
+  [
+   "яя яя",
+   3,
+   "яя "
+  ],
+  [
+   "яя яя",
+   1001,
+   "яя яя"
+  ],
+  [
+   "x x x x x ",
+   3,
+   "x x"
+  ],
+  [
+   "x x x x x ",
+   1001,
+   "x x x x x"
+  ],
+  [
+   "a \n b",
+   3,
+   "a\nb"
+  ],
+  [
+   "a \n b",
+   1001,
+   "a\nb"
+  ],
+  [
+   " a\n\u001f",
+   3,
+   "a"
+  ],
+  [
+   " a\n\u001f",
+   1001,
+   "a"
+  ]
+ ],
+ "is_short": [
+  [
+   "",
+   true
+  ],
+  [
+   "  a  b ",
+   true
+  ],
+  [
+   "a\r\nb",
+   true
+  ],
+  [
+   "a\rb",
+   true
+  ],
+  [
+   "a\n\n\n\nb",
+   true
+  ],
+  [
+   "\n\n a \n\n",
+   true
+  ],
+  [
+   "a\t\u000b\f\u001c  　b",
+   true
+  ],
+  [
+   " \n \n \n x",
+   true
+  ],
+  [
+   "a b​c",
+   true
+  ],
+  [
+   "яя яя",
+   true
+  ],
+  [
+   "x x x x x ",
+   false
+  ],
+  [
+   "a \n b",
+   true
+  ],
+  [
+   " a\n\u001f",
+   true
+  ],
+  [
+   "one two",
+   true
+  ],
+  [
+   "one two three",
+   false
+  ],
+  [
+   "a\nb\nc",
+   false
+  ],
+  [
+   "a\u001cbc",
+   false
+  ]
+ ],
+ "shape": [
+  [
+   {},
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {},
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {},
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {},
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {},
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {},
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": []
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": []
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": []
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": []
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": []
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": []
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins"
+    ]
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "eins",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins"
+    ]
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "eins",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins"
+    ]
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "eins",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins"
+    ]
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "eins",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins"
+    ]
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "eins",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins"
+    ]
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "eins",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins",
+     "x",
+     "drei"
+    ]
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "eins\nx\ndrei",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins",
+     "x",
+     "drei"
+    ]
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "eins\nx\ndrei",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins",
+     "x",
+     "drei"
+    ]
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "eins\n\ndrei",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins",
+     "x",
+     "drei"
+    ]
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "eins\n\ndrei",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins",
+     "x",
+     "drei"
+    ]
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "eins\nx\ndrei",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "eins",
+     "x",
+     "drei"
+    ]
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "eins\nx\ndrei",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "a\nb\nc\nd",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "a\nb\nc\nd",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "a\nb\nc\nd",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "a\nb\nc\nd",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "a\nb\nc\nd",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ]
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "a\nb\nc\nd",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": null,
+    "dictionary": null
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": null,
+    "dictionary": null
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": null,
+    "dictionary": null
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": null,
+    "dictionary": null
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": null,
+    "dictionary": null
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": null,
+    "dictionary": null
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "x"
+    ],
+    "sentence_translation": "s",
+    "explanation": "e",
+    "detected_language": " iw "
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "x",
+    "contextTranslation": "s",
+    "explanation": "e",
+    "detected": "he",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "x"
+    ],
+    "sentence_translation": "s",
+    "explanation": "e",
+    "detected_language": " iw "
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "x",
+    "contextTranslation": "s",
+    "explanation": "e",
+    "detected": "he",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "x"
+    ],
+    "sentence_translation": "s",
+    "explanation": "e",
+    "detected_language": " iw "
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "x",
+    "contextTranslation": "s",
+    "explanation": "e",
+    "detected": "he",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "x"
+    ],
+    "sentence_translation": "s",
+    "explanation": "e",
+    "detected_language": " iw "
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "x",
+    "contextTranslation": "s",
+    "explanation": "e",
+    "detected": "he",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "x"
+    ],
+    "sentence_translation": "s",
+    "explanation": "e",
+    "detected_language": " iw "
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "x",
+    "contextTranslation": "s",
+    "explanation": "e",
+    "detected": "he",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "translation_lines": [
+     "x"
+    ],
+    "sentence_translation": "s",
+    "explanation": "e",
+    "detected_language": " iw "
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "x",
+    "contextTranslation": "s",
+    "explanation": "e",
+    "detected": "he",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "zh",
+    "dictionary": {
+     "lemma": "run"
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "zh-CN",
+    "definitions": [
+     {
+      "pos": "run",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "zh",
+    "dictionary": {
+     "lemma": "run"
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "zh-CN",
+    "definitions": [
+     {
+      "pos": "run",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "zh",
+    "dictionary": {
+     "lemma": "run"
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "zh-CN",
+    "definitions": [
+     {
+      "pos": "run",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "zh",
+    "dictionary": {
+     "lemma": "run"
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "zh-CN",
+    "definitions": [
+     {
+      "pos": "run",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "zh",
+    "dictionary": {
+     "lemma": "run"
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "zh-CN",
+    "definitions": [
+     {
+      "pos": "run",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "zh",
+    "dictionary": {
+     "lemma": "run"
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "zh-CN",
+    "definitions": [
+     {
+      "pos": "run",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "jw",
+    "dictionary": {}
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "jv",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "jw",
+    "dictionary": {}
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "jv",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "jw",
+    "dictionary": {}
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "jv",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "jw",
+    "dictionary": {}
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "jv",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "jw",
+    "dictionary": {}
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "jv",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": "jw",
+    "dictionary": {}
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "jv",
+    "definitions": [],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": " ",
+    "dictionary": {
+     "part_of_speech": "verb",
+     "other_senses": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "verb",
+      "defs": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": " ",
+    "dictionary": {
+     "part_of_speech": "verb",
+     "other_senses": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "verb",
+      "defs": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": " ",
+    "dictionary": {
+     "part_of_speech": "verb",
+     "other_senses": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "verb",
+      "defs": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": " ",
+    "dictionary": {
+     "part_of_speech": "verb",
+     "other_senses": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "verb",
+      "defs": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": " ",
+    "dictionary": {
+     "part_of_speech": "verb",
+     "other_senses": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "verb",
+      "defs": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "detected_language": " ",
+    "dictionary": {
+     "part_of_speech": "verb",
+     "other_senses": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "verb",
+      "defs": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "run",
+     "part_of_speech": "verb",
+     "other_senses": null
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "run · verb",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "run",
+     "part_of_speech": "verb",
+     "other_senses": null
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "run · verb",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "run",
+     "part_of_speech": "verb",
+     "other_senses": null
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "run · verb",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "run",
+     "part_of_speech": "verb",
+     "other_senses": null
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "run · verb",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "run",
+     "part_of_speech": "verb",
+     "other_senses": null
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "run · verb",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "run",
+     "part_of_speech": "verb",
+     "other_senses": null
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "run · verb",
+      "defs": []
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "",
+     "part_of_speech": "",
+     "other_senses": [
+      "only"
+     ]
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "",
+      "defs": [
+       "only"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "",
+     "part_of_speech": "",
+     "other_senses": [
+      "only"
+     ]
+    }
+   },
+   [
+    "one"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "",
+      "defs": [
+       "only"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "",
+     "part_of_speech": "",
+     "other_senses": [
+      "only"
+     ]
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "",
+      "defs": [
+       "only"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "",
+     "part_of_speech": "",
+     "other_senses": [
+      "only"
+     ]
+    }
+   },
+   [
+    "one",
+    "",
+    "three"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "",
+      "defs": [
+       "only"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "",
+     "part_of_speech": "",
+     "other_senses": [
+      "only"
+     ]
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   true,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "",
+      "defs": [
+       "only"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ],
+  [
+   {
+    "dictionary": {
+     "lemma": "",
+     "part_of_speech": "",
+     "other_senses": [
+      "only"
+     ]
+    }
+   },
+   [
+    "a",
+    "b"
+   ],
+   "fr",
+   false,
+   {
+    "translation": "",
+    "contextTranslation": null,
+    "explanation": null,
+    "detected": "fr",
+    "definitions": [
+     {
+      "pos": "",
+      "defs": [
+       "only"
+      ]
+     }
+    ],
+    "provider": "Claude"
+   }
+  ]
+ ],
+ "partial": [
+  {
+   "json": "{\"detected_language\": \"en\", \"translation_lines\": [\"Это \\\"было\\\" \\\\ лучшее\", \"\", \"и é😀\\n\"], \"sentence_translation\": \"\", \"explanation\": \"x \", \"dictionary\": {\"lemma\": \"be\", \"part_of_speech\": \"\", \"other_senses\": [\"a\", \"b\"]}}",
+   "results": [
+    null,
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {
+      "detected_language": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "e"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": []
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "b"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": []
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        ""
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        ""
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "json": "{\"detected_language\": \"en\", \"translation_lines\": [\"\\u042d\\u0442\\u043e \\\"\\u0431\\u044b\\u043b\\u043e\\\" \\\\ \\u043b\\u0443\\u0447\\u0448\\u0435\\u0435\", \"\", \"\\u0438 \\u00e9\\ud83d\\ude00\\n\"], \"sentence_translation\": \"\", \"explanation\": \"x\\u2028\", \"dictionary\": {\"lemma\": \"be\", \"part_of_speech\": \"\", \"other_senses\": [\"a\", \"b\"]}}",
+   "results": [
+    null,
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {}
+    },
+    {
+     "value": {
+      "detected_language": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "e"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": []
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Э"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Эт"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"б"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"бы"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"был"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ л"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лу"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ луч"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучш"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучше"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и "
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ]
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": ""
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x"
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x "
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {}
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "b"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be"
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": ""
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": []
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        ""
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        ""
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "value": {
+      "detected_language": "en",
+      "translation_lines": [
+       "Это \"было\" \\ лучшее",
+       "",
+       "и é😀\n"
+      ],
+      "sentence_translation": "",
+      "explanation": "x ",
+      "dictionary": {
+       "lemma": "be",
+       "part_of_speech": "",
+       "other_senses": [
+        "a",
+        "b"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

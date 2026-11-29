@@ -122,11 +122,11 @@ class Client:
     def cookie(self):
         return '; '.join(f'{c.name}={c.value}' for c in self.cookies)
 
-    def req(self, method, path, body=None, headers=None):
+    def req(self, method, path, body=None, headers=None, timeout=30):
         data = json.dumps(body).encode() if isinstance(body, (dict, list)) else body
         request = urllib.request.Request(self.base + path, data=data, method=method, headers=headers or {})
         try:
-            with self.opener.open(request, timeout=30) as res:
+            with self.opener.open(request, timeout=timeout) as res:
                 raw, status, got = res.read(), res.status, res.headers
         except urllib.error.HTTPError as e:
             raw, status, got = e.read(), e.code, e.headers

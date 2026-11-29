@@ -186,7 +186,7 @@ sends, including its URL, version and beta headers, and body.
   mid-stream.
 - My call, and an intentional difference from Python: if the stream closes before `message_stop`, drops or times out
   after it starts, the lookup fails with today's "could not be reached" message (a 502, or an NDJSON `error` line)
-  and isn't cached, even if the JSON looks complete. Today, Python can cache an answer from a stream that closed
+  and isn't cached, even if the JSON looks complete. A complete reply that isn't valid JSON fails the same way. Today, Python can cache an answer from a stream that closed
   early, return a raw parser error, write a second HTTP response into the stream, or crash. Leave Python as it is so
   the rollback version doesn't change more than it has to, and test this on Rust only. SSE `error` events already
   work properly in Python, so test those on both servers.

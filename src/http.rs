@@ -14,8 +14,9 @@ use serde_json::{Value, json};
 
 use crate::{
     accounts::{self, Throttle, User},
+    claude::Claude,
     config::Config,
-    library,
+    library, lookup,
     passkeys::{self, Challenges},
     storage::{Records, StorageError, Store},
 };
@@ -40,16 +41,24 @@ pub struct App {
     pub store: Store,
     pub throttle: Throttle,
     pub challenges: Challenges,
+    pub lookups: lookup::Cache,
+    pub claude: Claude,
+    /// For everything outside except Claude, which has its own timeouts.
+    pub client: reqwest::Client,
 }
 
 impl App {
-    pub fn new(config: Config) -> AppState {
-        Arc::new(App {
+    pub fn new(config: Config) -> Result<AppState, reqwest::Error> {
+        let claude = Claude::new(&config.urls.claude, &config.model, config.api_key.as_deref())?;
+        Ok(Arc::new(App {
             store: Store::new(&config.data),
             throttle: Throttle::default(),
             challenges: Challenges::default(),
+            lookups: lookup::Cache::default(),
+            claude,
+            client: reqwest::Client::builder().build()?,
             config,
-        })
+        }))
     }
 }
 
@@ -201,6 +210,7 @@ async fn signed_in(app: &AppState, user: &User, request: &Parts, body: Body, rou
         (["books", id], _) => library::book(app, user, request, body, id).await,
         (["books", id, "file"], _) => library::file(app, user, request, id).await,
         (["books", id, "cover"], _) => library::cover(app, user, request, body, id).await,
+        (["lookup"], &Method::POST) => lookup::route(app, &request.headers, body).await,
         _ => Err(AppError::not_found("not found")),
     }
 }

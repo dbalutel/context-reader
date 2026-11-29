@@ -1,11 +1,15 @@
 """Behavior that's meant to differ from Python's (see the design), so these only run against Rust."""
 import base64
 import json
+import socket
+import time
 
 import cbor2
 
+from .fakes import (DROP, HANG, Response, claude_answer, claude_block, claude_start, claude_stream)
 from .support import ApiTest, Client, rust_only
 from .test_cli import run_command
+from .test_lookup import ANSWER, TEXT, UNREACHABLE, LookupCase
 
 CORRUPT = '{"ann": {"id": "1", "salt": "SECRET'
 
@@ -90,3 +94,62 @@ class CheckDataTest(ApiTest):
             code, output = self.check(users={'ann': {**self.user(), **change}})
             self.assertEqual(code, 1, output)
         self.assertEqual(self.check(users={'ann': 'not a record'})[0], 1)
+
+
+@rust_only
+class ClaudeStreamTest(LookupCase):
+    """Claude's reply stops before it says it's finished. Python may save it, send a broken reply, or crash."""
+
+    def check_fails(self, *chunks):
+        response = claude_stream(claude_start(), *chunks)
+        self.fakes.script('claude', response)
+        self.assertEqual(self.lookup(TEXT, 'ru'), (502, {'error': UNREACHABLE}))
+        self.assertEqual(self.stream(TEXT, 'ru')[-1], {'error': UNREACHABLE})
+        self.assertEqual(len(self.fakes.sent('claude')), 2, 'no retry once the reply has started')
+        self.fakes.script('claude', claude_answer(ANSWER))
+        self.assertEqual(self.lookup(TEXT, 'ru')[0], 200)
+        self.assertEqual(len(self.fakes.sent('claude')), 3, 'the failed answer was not saved')
+
+    def test_early_end_is_not_cached(self):
+        whole = json.dumps(ANSWER, ensure_ascii=False)
+        for text in (whole, whole[:60], ''):
+            with self.subTest(text):
+                self.fakes.reset()
+                self.setUp()
+                self.check_fails(claude_block(0, text))
+
+    def test_dropped_stream(self):
+        self.check_fails(claude_block(0, json.dumps(ANSWER)), DROP)
+
+    def test_invalid_answer(self):
+        self.fakes.script('claude', claude_answer('{"translation_lines": ["x"]'))
+        self.assertEqual(self.lookup(TEXT, 'ru'), (502, {'error': UNREACHABLE}))
+        self.assertEqual(self.stream(TEXT, 'ru')[-1], {'error': UNREACHABLE})
+
+    def test_stalled_stream(self):
+        self.fakes.script('claude', claude_stream(claude_start(), claude_block(0, '{"translation_lines": ["x'), 45))
+        started = time.time()
+        messages = self.stream(TEXT, 'ru', timeout=60)
+        self.assertEqual(messages[-1], {'error': UNREACHABLE})
+        self.assertTrue(28 < time.time() - started < 35, 'the limit is 30 s without any data')
+
+    def open_lookup(self, stream):
+        body = json.dumps({'text': 'a slow long selection', 'target': 'de', 'stream': stream}).encode()
+        host = self.server.base.removeprefix('http://')
+        sock = socket.create_connection(tuple(host.split(':')))
+        sock.sendall(f'POST /api/lookup HTTP/1.1\r\nHost: {host}\r\nCookie: {self.client.cookie}\r\n'
+                     f'Content-Length: {len(body)}\r\n\r\n'.encode() + body)
+        return sock
+
+    def test_disconnect_before_first_text(self):
+        for name, response in (('before the reply', Response(200, [], wait=20)),
+                               ('before any text', claude_stream(claude_start(), HANG))):
+            for stream in (True, False):
+                with self.subTest(name, stream=stream):
+                    self.fakes.reset()
+                    self.fakes.script('claude', response)
+                    sock = self.open_lookup(stream)
+                    self.fakes.wait_for('claude')
+                    time.sleep(0.3)
+                    sock.close()
+                    self.assertTrue(self.fakes.wait_closed('claude', 1))

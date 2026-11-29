@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "detected_language": {
+      "type": "string"
+    },
+    "translation_lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sentence_translation": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "dictionary": {
+      "type": "object",
+      "properties": {
+        "lemma": {
+          "type": "string"
+        },
+        "part_of_speech": {
+          "type": "string"
+        },
+        "other_senses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lemma",
+        "part_of_speech",
+        "other_senses"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "detected_language",
+    "translation_lines",
+    "sentence_translation",
+    "explanation",
+    "dictionary"
+  ],
+  "additionalProperties": false
+}

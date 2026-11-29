@@ -28,7 +28,7 @@ def sent_prompt(request):
     return json.loads(request.json['messages'][0]['content'])
 
 
-class LookupTest(ApiTest):
+class LookupCase(ApiTest):
     def setUp(self):
         # a new server per test: the lookup cache lives in memory
         self.fakes.reset()
@@ -40,14 +40,16 @@ class LookupTest(ApiTest):
         status, body, _ = self.client.req('POST', '/api/lookup', {'text': text, 'target': target, **fields})
         return status, body
 
-    def stream(self, text, target='de', **fields):
-        status, raw, headers = self.client.req('POST', '/api/lookup',
-                                               {'text': text, 'target': target, 'stream': True, **fields})
+    def stream(self, text, target='de', timeout=30, **fields):
+        status, raw, headers = self.client.req('POST', '/api/lookup', {'text': text, 'target': target, 'stream': True,
+                                                                       **fields}, timeout=timeout)
         self.assertEqual((status, headers['Content-Type'], headers['Cache-Control'], headers['X-Content-Type-Options']),
                          (200, 'application/x-ndjson', 'no-cache', 'nosniff'))
         self.assertTrue(raw.endswith(b'\n'))
         return [json.loads(line) for line in raw.decode().split('\n')[:-1]]
 
+
+class LookupTest(LookupCase):
     # ---------- input ----------
 
     def test_input_is_checked(self):
