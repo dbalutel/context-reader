@@ -136,16 +136,19 @@ that `webauthn==3.0.1` offers by default when a passkey is created, since the st
   details it needs but we don't store must have safe, justified values. Don't invent security properties.
 - If it doesn't fit, use a maintained lower-level WebAuthn verification library with established cryptography
   libraries. Don't implement cryptographic primitives. If neither option works, stop and ask the owner.
-- My call: a library fits only if it verifies every attestation format that `webauthn==3.0.1` verifies (`none`,
-  `packed`, `fido-u2f`, `tpm`, `apple`, `android-key` and `android-safetynet`). Report any gap from the passkey check
-  and ask the owner. Don't write format verifiers, reject a format or skip its checks without their decision. The
-  app requests `attestation: "none"` and doesn't store attestations, so a gap would affect adding passkeys, not
-  signing in with existing ones.
+- **Attestation (the owner's choice, an intentional difference):** accept `none`, `packed` and `fido-u2f` when they
+  pass the library's checks, which may be stricter than Python's. Reject `tpm`, `apple`, `android-key` and
+  `android-safetynet` with today's "couldn't be added" message, before calling the library. `webauthn-rs-core`
+  0.6.2 always rejects SafetyNet. Without a list of trusted certificate authorities, it doesn't check root
+  certificates for the other three as Python does. The app requests `attestation: "none"`. Sign-in doesn't use
+  attestation, so this only affects adding passkeys.
 - Match the options the frontend receives, including required resident keys, required user verification, excluded
   existing passkeys and the account ID as the user handle (`user.id` is the base64url of its UTF-8 bytes).
 - Match Python's checks for challenge, type, origin, RP ID, user presence and verification, signatures, sign
-  counts and attestation. Compare with the installed `webauthn==3.0.1` source, not just its documentation.
-  Attestation formats it accepts at registration must still work.
+  counts and, for accepted formats, attestation, except where the attestation choice above allows stricter checks.
+  Compare with the installed `webauthn==3.0.1` source, not just its documentation. The library's other extra
+  checks must not reject passkey responses Python accepts unless a difference is listed here. For example, synced
+  passkeys set the backup flags, which we don't store.
 - Work out the RP ID and origin for each request from `Host` and `X-Forwarded-Proto`, as `relying_party()` does.
 - Challenges work once, expire after 5 minutes, and are tied to a purpose and, when adding a passkey, an account.
   Use up a challenge even if a later check fails.
