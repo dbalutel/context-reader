@@ -23,7 +23,7 @@ use crate::{
     claude::LookupRequest,
     http::{AppError, AppState, Reply, TARGET_LANGS, json_body, json_reply},
     storage::Records,
-    text::{field, is_space, strip},
+    text::{field, field_or, is_set, is_space, strip},
 };
 
 const MAX_CACHED: usize = 4096;
@@ -230,27 +230,14 @@ async fn lookup(
     Ok(result)
 }
 
-/// What Python counts as false: missing, null, false, zero or empty.
-fn is_set(fields: &Records, name: &str) -> bool {
-    match fields.get(name) {
-        None | Some(Value::Null | Value::Bool(false)) => false,
-        Some(Value::Bool(true)) => true,
-        Some(Value::Number(number)) => number.as_f64() != Some(0.0),
-        Some(Value::String(text)) => !text.is_empty(),
-        Some(Value::Array(items)) => !items.is_empty(),
-        Some(Value::Object(fields)) => !fields.is_empty(),
-    }
-}
-
 fn parse_request(fields: &Records) -> Result<LookupRequest, AppError> {
     static SOURCE: LazyLock<Regex> =
         LazyLock::new(|| Regex::new("^(?:auto|[a-zA-Z]{2,3}(?:-[a-zA-Z]{2,4})?)$").expect("a valid pattern"));
-    let or = |name: &str, default: &str| if is_set(fields, name) { field(fields, name) } else { default.into() };
     let start = |name: &str| field(fields, name).chars().take(200).collect();
 
     let text = clean_text(&field(fields, "text"), 1001);
     let context = clean_text(&field(fields, "context"), 1500).replace('\n', " ");
-    let (source, target) = (or("source", "auto"), or("target", ""));
+    let (source, target) = (field_or(fields, "source", "auto"), field_or(fields, "target", ""));
     if !(1..=1000).contains(&text.chars().count()) {
         return Err(AppError::bad_request("Select between 1 and 1000 characters."));
     }

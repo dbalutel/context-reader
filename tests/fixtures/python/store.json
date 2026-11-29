@@ -1,0 +1,1518 @@
+{
+ "opds": [
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"></feed>",
+   "",
+   {
+    "books": [],
+    "more": false
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"></feed>",
+   "ru",
+   {
+    "books": [],
+    "more": false
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"><link rel=\"next\" href=\"x\"/></feed>",
+   "",
+   {
+    "books": [],
+    "more": true
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"><link rel=\"next\" href=\"x\"/></feed>",
+   "ru",
+   {
+    "books": [],
+    "more": true
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"><link rel=\"self\" href=\"x\"/><o:link rel=\"next\"/><entry><link rel=\"next\"/></entry></feed>",
+   "",
+   {
+    "books": [],
+    "more": false
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"><link rel=\"self\" href=\"x\"/><o:link rel=\"next\"/><entry><link rel=\"next\"/></entry></feed>",
+   "ru",
+   {
+    "books": [],
+    "more": false
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"><entry><id>https://www.gutenberg.org/ebooks/1.opds</id><title> Faust (German) </title><content> Goethe\n</content></entry><entry><id>https://www.gutenberg.org/ebooks/2.opds</id><title>Odd (Klingon)</title></entry><entry><id>https://www.gutenberg.org/ebooks/author/3.opds</id><title>An author</title></entry><entry><id>https://www.gutenberg.org/ebooks/4.opds</id><title>Two (Latin) (French)</title><content/></entry><entry><id>https://www.gutenberg.org/ebooks/5.opds</id><title>A &amp; B &#1078;(russian)</title><content type=\"text\">X <b>bold</b> tail</content></entry><entry><id>https://www.gutenberg.org/ebooks/6.opds</id><title>(Dutch)</title><o:content>other</o:content></entry><entry><title>No id</title></entry><entry><id>https://www.gutenberg.org/ebooks/7.opds</id><title><![CDATA[<i>CDATA</i> & more]]></title></entry></feed>",
+   "",
+   {
+    "books": [
+     {
+      "id": 1,
+      "source": "gutenberg:1",
+      "title": "Faust",
+      "language": "de",
+      "author": "Goethe"
+     },
+     {
+      "id": 2,
+      "source": "gutenberg:2",
+      "title": "Odd (Klingon)",
+      "language": "en",
+      "author": ""
+     },
+     {
+      "id": 4,
+      "source": "gutenberg:4",
+      "title": "Two (Latin)",
+      "language": "fr",
+      "author": ""
+     },
+     {
+      "id": 5,
+      "source": "gutenberg:5",
+      "title": "A & B ж(russian)",
+      "language": "en",
+      "author": "X"
+     },
+     {
+      "id": 6,
+      "source": "gutenberg:6",
+      "title": "",
+      "language": "nl",
+      "author": ""
+     },
+     {
+      "id": 7,
+      "source": "gutenberg:7",
+      "title": "<i>CDATA</i> & more",
+      "language": "en",
+      "author": ""
+     }
+    ],
+    "more": false
+   }
+  ],
+  [
+   "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:o=\"urn:other\"><entry><id>https://www.gutenberg.org/ebooks/1.opds</id><title> Faust (German) </title><content> Goethe\n</content></entry><entry><id>https://www.gutenberg.org/ebooks/2.opds</id><title>Odd (Klingon)</title></entry><entry><id>https://www.gutenberg.org/ebooks/author/3.opds</id><title>An author</title></entry><entry><id>https://www.gutenberg.org/ebooks/4.opds</id><title>Two (Latin) (French)</title><content/></entry><entry><id>https://www.gutenberg.org/ebooks/5.opds</id><title>A &amp; B &#1078;(russian)</title><content type=\"text\">X <b>bold</b> tail</content></entry><entry><id>https://www.gutenberg.org/ebooks/6.opds</id><title>(Dutch)</title><o:content>other</o:content></entry><entry><title>No id</title></entry><entry><id>https://www.gutenberg.org/ebooks/7.opds</id><title><![CDATA[<i>CDATA</i> & more]]></title></entry></feed>",
+   "ru",
+   {
+    "books": [
+     {
+      "id": 1,
+      "source": "gutenberg:1",
+      "title": "Faust",
+      "language": "de",
+      "author": "Goethe"
+     },
+     {
+      "id": 2,
+      "source": "gutenberg:2",
+      "title": "Odd (Klingon)",
+      "language": "ru",
+      "author": ""
+     },
+     {
+      "id": 4,
+      "source": "gutenberg:4",
+      "title": "Two (Latin)",
+      "language": "fr",
+      "author": ""
+     },
+     {
+      "id": 5,
+      "source": "gutenberg:5",
+      "title": "A & B ж(russian)",
+      "language": "ru",
+      "author": "X"
+     },
+     {
+      "id": 6,
+      "source": "gutenberg:6",
+      "title": "",
+      "language": "nl",
+      "author": ""
+     },
+     {
+      "id": 7,
+      "source": "gutenberg:7",
+      "title": "<i>CDATA</i> & more",
+      "language": "ru",
+      "author": ""
+     }
+    ],
+    "more": false
+   }
+  ]
+ ],
+ "catalog": {
+  "csv": "Text#,Type,Issued,Title,Language,Authors,Subjects\r\n100,Text,,\"Book  \"\"0\"\",\n part 0\",en,\"Goethe, Johann Wolfgang von, 1749-1832; Taylor, Bayard [Translator]\",s\r\n99,Text,,\"Book  \"\"1\"\",\n part 1\",de; en,\"Homer, BCE 750?-650?\",s\r\n98,Text,,\"Book  \"\"2\"\",\n part 2\",,Anonymous,s\r\n97,Text,,\"Book  \"\"3\"\",\n part 0\", ru ;,,s\r\n96,Text,,\"Book  \"\"4\"\",\n part 1\",en,Somebody [Editor],s\r\n95,Text,,\"Book  \"\"5\"\",\n part 2\",de; en,\"Caesar, Julius, BC 100-BC 44\",s\r\n94,Text,,\"Book  \"\"6\"\",\n part 0\",,\"X, ?-1500\",s\r\n93,Text,,\"Book  \"\"7\"\",\n part 1\", ru ;,Various; Other,s\r\n92,Text,,\"Book  \"\"8\"\",\n part 2\",en,\"Smith, J. (John), 1800-\",s\r\n91,Text,,\"Book  \"\"9\"\",\n part 0\",de; en,[Nobody],s\r\n90,Text,,\"Book  \"\"10\"\",\n part 1\",,\"Number 5, The\",s\r\n89,Text,,\"Book  \"\"11\"\",\n part 2\", ru ;, ;Second,s\r\n88,Text,,\"Book  \"\"12\"\",\n part 0\",en,\"Doe, Jane,  1900-2000 [Illustrator]\",s\r\n87,Text,,\"Book  \"\"13\"\",\n part 1\",de; en,\"Толстой, Лев, 1828-1910\",s\r\n7,Sound,,Book audio,en,\r\nx,Text,,Book,en,\r\n,Text,,Book,en,\r\n8,Text\r\n9,Text,,STRASSE und Straße,de,Я\r\n10,Text,,part 1 first,en,\r\n11,Text,,яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя,ru,жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж\r\n",
+  "searches": [
+   [
+    "",
+    "",
+    1,
+    {
+     "books": [
+      {
+       "id": 8,
+       "source": "gutenberg:8",
+       "title": "",
+       "language": "en",
+       "author": ""
+      },
+      {
+       "id": 9,
+       "source": "gutenberg:9",
+       "title": "STRASSE und Straße",
+       "language": "de",
+       "author": "Я"
+      },
+      {
+       "id": 10,
+       "source": "gutenberg:10",
+       "title": "part 1 first",
+       "language": "en",
+       "author": ""
+      },
+      {
+       "id": 11,
+       "source": "gutenberg:11",
+       "title": "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя",
+       "language": "ru",
+       "author": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж"
+      },
+      {
+       "id": 87,
+       "source": "gutenberg:87",
+       "title": "Book \"13\", part 1",
+       "language": "de",
+       "author": "Толстой, Лев"
+      },
+      {
+       "id": 88,
+       "source": "gutenberg:88",
+       "title": "Book \"12\", part 0",
+       "language": "en",
+       "author": "Doe, Jane"
+      },
+      {
+       "id": 89,
+       "source": "gutenberg:89",
+       "title": "Book \"11\", part 2",
+       "language": "ru",
+       "author": ""
+      },
+      {
+       "id": 90,
+       "source": "gutenberg:90",
+       "title": "Book \"10\", part 1",
+       "language": "en",
+       "author": "Number 5, The"
+      },
+      {
+       "id": 91,
+       "source": "gutenberg:91",
+       "title": "Book \"9\", part 0",
+       "language": "de",
+       "author": ""
+      },
+      {
+       "id": 92,
+       "source": "gutenberg:92",
+       "title": "Book \"8\", part 2",
+       "language": "en",
+       "author": "Smith, J. (John)"
+      },
+      {
+       "id": 93,
+       "source": "gutenberg:93",
+       "title": "Book \"7\", part 1",
+       "language": "ru",
+       "author": "Various"
+      },
+      {
+       "id": 94,
+       "source": "gutenberg:94",
+       "title": "Book \"6\", part 0",
+       "language": "en",
+       "author": "X"
+      },
+      {
+       "id": 95,
+       "source": "gutenberg:95",
+       "title": "Book \"5\", part 2",
+       "language": "de",
+       "author": "Caesar, Julius"
+      },
+      {
+       "id": 96,
+       "source": "gutenberg:96",
+       "title": "Book \"4\", part 1",
+       "language": "en",
+       "author": "Somebody"
+      },
+      {
+       "id": 97,
+       "source": "gutenberg:97",
+       "title": "Book \"3\", part 0",
+       "language": "ru",
+       "author": ""
+      },
+      {
+       "id": 98,
+       "source": "gutenberg:98",
+       "title": "Book \"2\", part 2",
+       "language": "en",
+       "author": "Anonymous"
+      },
+      {
+       "id": 99,
+       "source": "gutenberg:99",
+       "title": "Book \"1\", part 1",
+       "language": "de",
+       "author": "Homer"
+      },
+      {
+       "id": 100,
+       "source": "gutenberg:100",
+       "title": "Book \"0\", part 0",
+       "language": "en",
+       "author": "Goethe, Johann Wolfgang von"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "",
+    "de",
+    1,
+    {
+     "books": [
+      {
+       "id": 9,
+       "source": "gutenberg:9",
+       "title": "STRASSE und Straße",
+       "language": "de",
+       "author": "Я"
+      },
+      {
+       "id": 87,
+       "source": "gutenberg:87",
+       "title": "Book \"13\", part 1",
+       "language": "de",
+       "author": "Толстой, Лев"
+      },
+      {
+       "id": 91,
+       "source": "gutenberg:91",
+       "title": "Book \"9\", part 0",
+       "language": "de",
+       "author": ""
+      },
+      {
+       "id": 95,
+       "source": "gutenberg:95",
+       "title": "Book \"5\", part 2",
+       "language": "de",
+       "author": "Caesar, Julius"
+      },
+      {
+       "id": 99,
+       "source": "gutenberg:99",
+       "title": "Book \"1\", part 1",
+       "language": "de",
+       "author": "Homer"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "book",
+    "",
+    1,
+    {
+     "books": [
+      {
+       "id": 87,
+       "source": "gutenberg:87",
+       "title": "Book \"13\", part 1",
+       "language": "de",
+       "author": "Толстой, Лев"
+      },
+      {
+       "id": 88,
+       "source": "gutenberg:88",
+       "title": "Book \"12\", part 0",
+       "language": "en",
+       "author": "Doe, Jane"
+      },
+      {
+       "id": 89,
+       "source": "gutenberg:89",
+       "title": "Book \"11\", part 2",
+       "language": "ru",
+       "author": ""
+      },
+      {
+       "id": 90,
+       "source": "gutenberg:90",
+       "title": "Book \"10\", part 1",
+       "language": "en",
+       "author": "Number 5, The"
+      },
+      {
+       "id": 91,
+       "source": "gutenberg:91",
+       "title": "Book \"9\", part 0",
+       "language": "de",
+       "author": ""
+      },
+      {
+       "id": 92,
+       "source": "gutenberg:92",
+       "title": "Book \"8\", part 2",
+       "language": "en",
+       "author": "Smith, J. (John)"
+      },
+      {
+       "id": 93,
+       "source": "gutenberg:93",
+       "title": "Book \"7\", part 1",
+       "language": "ru",
+       "author": "Various"
+      },
+      {
+       "id": 94,
+       "source": "gutenberg:94",
+       "title": "Book \"6\", part 0",
+       "language": "en",
+       "author": "X"
+      },
+      {
+       "id": 95,
+       "source": "gutenberg:95",
+       "title": "Book \"5\", part 2",
+       "language": "de",
+       "author": "Caesar, Julius"
+      },
+      {
+       "id": 96,
+       "source": "gutenberg:96",
+       "title": "Book \"4\", part 1",
+       "language": "en",
+       "author": "Somebody"
+      },
+      {
+       "id": 97,
+       "source": "gutenberg:97",
+       "title": "Book \"3\", part 0",
+       "language": "ru",
+       "author": ""
+      },
+      {
+       "id": 98,
+       "source": "gutenberg:98",
+       "title": "Book \"2\", part 2",
+       "language": "en",
+       "author": "Anonymous"
+      },
+      {
+       "id": 99,
+       "source": "gutenberg:99",
+       "title": "Book \"1\", part 1",
+       "language": "de",
+       "author": "Homer"
+      },
+      {
+       "id": 100,
+       "source": "gutenberg:100",
+       "title": "Book \"0\", part 0",
+       "language": "en",
+       "author": "Goethe, Johann Wolfgang von"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "PART 1",
+    "",
+    1,
+    {
+     "books": [
+      {
+       "id": 10,
+       "source": "gutenberg:10",
+       "title": "part 1 first",
+       "language": "en",
+       "author": ""
+      },
+      {
+       "id": 87,
+       "source": "gutenberg:87",
+       "title": "Book \"13\", part 1",
+       "language": "de",
+       "author": "Толстой, Лев"
+      },
+      {
+       "id": 88,
+       "source": "gutenberg:88",
+       "title": "Book \"12\", part 0",
+       "language": "en",
+       "author": "Doe, Jane"
+      },
+      {
+       "id": 89,
+       "source": "gutenberg:89",
+       "title": "Book \"11\", part 2",
+       "language": "ru",
+       "author": ""
+      },
+      {
+       "id": 90,
+       "source": "gutenberg:90",
+       "title": "Book \"10\", part 1",
+       "language": "en",
+       "author": "Number 5, The"
+      },
+      {
+       "id": 92,
+       "source": "gutenberg:92",
+       "title": "Book \"8\", part 2",
+       "language": "en",
+       "author": "Smith, J. (John)"
+      },
+      {
+       "id": 93,
+       "source": "gutenberg:93",
+       "title": "Book \"7\", part 1",
+       "language": "ru",
+       "author": "Various"
+      },
+      {
+       "id": 94,
+       "source": "gutenberg:94",
+       "title": "Book \"6\", part 0",
+       "language": "en",
+       "author": "X"
+      },
+      {
+       "id": 95,
+       "source": "gutenberg:95",
+       "title": "Book \"5\", part 2",
+       "language": "de",
+       "author": "Caesar, Julius"
+      },
+      {
+       "id": 96,
+       "source": "gutenberg:96",
+       "title": "Book \"4\", part 1",
+       "language": "en",
+       "author": "Somebody"
+      },
+      {
+       "id": 99,
+       "source": "gutenberg:99",
+       "title": "Book \"1\", part 1",
+       "language": "de",
+       "author": "Homer"
+      },
+      {
+       "id": 100,
+       "source": "gutenberg:100",
+       "title": "Book \"0\", part 0",
+       "language": "en",
+       "author": "Goethe, Johann Wolfgang von"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "part  1 book",
+    "en",
+    1,
+    {
+     "books": [
+      {
+       "id": 87,
+       "source": "gutenberg:87",
+       "title": "Book \"13\", part 1",
+       "language": "en",
+       "author": "Толстой, Лев"
+      },
+      {
+       "id": 88,
+       "source": "gutenberg:88",
+       "title": "Book \"12\", part 0",
+       "language": "en",
+       "author": "Doe, Jane"
+      },
+      {
+       "id": 90,
+       "source": "gutenberg:90",
+       "title": "Book \"10\", part 1",
+       "language": "en",
+       "author": "Number 5, The"
+      },
+      {
+       "id": 92,
+       "source": "gutenberg:92",
+       "title": "Book \"8\", part 2",
+       "language": "en",
+       "author": "Smith, J. (John)"
+      },
+      {
+       "id": 94,
+       "source": "gutenberg:94",
+       "title": "Book \"6\", part 0",
+       "language": "en",
+       "author": "X"
+      },
+      {
+       "id": 95,
+       "source": "gutenberg:95",
+       "title": "Book \"5\", part 2",
+       "language": "en",
+       "author": "Caesar, Julius"
+      },
+      {
+       "id": 96,
+       "source": "gutenberg:96",
+       "title": "Book \"4\", part 1",
+       "language": "en",
+       "author": "Somebody"
+      },
+      {
+       "id": 99,
+       "source": "gutenberg:99",
+       "title": "Book \"1\", part 1",
+       "language": "en",
+       "author": "Homer"
+      },
+      {
+       "id": 100,
+       "source": "gutenberg:100",
+       "title": "Book \"0\", part 0",
+       "language": "en",
+       "author": "Goethe, Johann Wolfgang von"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "strasse",
+    "",
+    1,
+    {
+     "books": [
+      {
+       "id": 9,
+       "source": "gutenberg:9",
+       "title": "STRASSE und Straße",
+       "language": "de",
+       "author": "Я"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "STRAẞE",
+    "de",
+    1,
+    {
+     "books": [
+      {
+       "id": 9,
+       "source": "gutenberg:9",
+       "title": "STRASSE und Straße",
+       "language": "de",
+       "author": "Я"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "толстой",
+    "",
+    1,
+    {
+     "books": [
+      {
+       "id": 87,
+       "source": "gutenberg:87",
+       "title": "Book \"13\", part 1",
+       "language": "de",
+       "author": "Толстой, Лев"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "я",
+    "ru",
+    1,
+    {
+     "books": [
+      {
+       "id": 11,
+       "source": "gutenberg:11",
+       "title": "яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя",
+       "language": "ru",
+       "author": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж"
+      }
+     ],
+     "more": false
+    }
+   ],
+   [
+    "nothing",
+    "",
+    1,
+    {
+     "books": [],
+     "more": false
+    }
+   ],
+   [
+    "",
+    "",
+    2,
+    {
+     "books": [],
+     "more": false
+    }
+   ],
+   [
+    "goethe faust",
+    "",
+    1,
+    {
+     "books": [],
+     "more": false
+    }
+   ]
+  ]
+ },
+ "wikisource": [
+  [
+   {
+    "query": {
+     "pages": [
+      {
+       "title": "Война и мир (Толстой)",
+       "index": 0
+      },
+      {
+       "title": "Садко (А. К. Толстой; перевод)",
+       "index": 5
+      },
+      {
+       "title": "Plain",
+       "index": 3
+      },
+      {
+       "title": "Глава/1",
+       "index": 1
+      },
+      {
+       "title": "RE:Homeros",
+       "index": 6
+      },
+      {
+       "title": "ÄÖ:x",
+       "index": 4
+      },
+      {
+       "title": "A:x",
+       "index": 2
+      },
+      {
+       "title": "ЭСБЕ:x",
+       "index": 0
+      },
+      {
+       "title": "Two (a) (b)",
+       "index": 5
+      },
+      {
+       "title": "Tail (a) x",
+       "index": 3
+      },
+      {
+       "title": "(only)",
+       "index": 1
+      },
+      {
+       "title": "Nested ((a))",
+       "index": 6
+      },
+      {
+       "title": "Space   ( b )",
+       "index": 4
+      },
+      {
+       "title": "Empty ()",
+       "index": 2
+      },
+      {
+       "title": "No index"
+      },
+      {
+       "title": "Disambiguation",
+       "index": 1,
+       "pageprops": {
+        "disambiguation": ""
+       }
+      }
+     ]
+    }
+   },
+   [
+    {
+     "id": "Война и мир (Толстой)",
+     "source": "wikisource:ru:Война и мир (Толстой)",
+     "title": "Война и мир",
+     "author": "Толстой",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "ЭСБЕ:x",
+     "source": "wikisource:ru:ЭСБЕ:x",
+     "title": "ЭСБЕ:x",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "No index",
+     "source": "wikisource:ru:No index",
+     "title": "No index",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "(only)",
+     "source": "wikisource:ru:(only)",
+     "title": "(only)",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "A:x",
+     "source": "wikisource:ru:A:x",
+     "title": "A:x",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Empty ()",
+     "source": "wikisource:ru:Empty ()",
+     "title": "Empty ()",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Plain",
+     "source": "wikisource:ru:Plain",
+     "title": "Plain",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Tail (a) x",
+     "source": "wikisource:ru:Tail (a) x",
+     "title": "Tail (a) x",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Space   ( b )",
+     "source": "wikisource:ru:Space   ( b )",
+     "title": "Space",
+     "author": "b",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Садко (А. К. Толстой; перевод)",
+     "source": "wikisource:ru:Садко (А. К. Толстой; перевод)",
+     "title": "Садко",
+     "author": "А. К. Толстой",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Two (a) (b)",
+     "source": "wikisource:ru:Two (a) (b)",
+     "title": "Two (a)",
+     "author": "b",
+     "language": "ru",
+     "provider": "Wikisource"
+    },
+    {
+     "id": "Nested ((a))",
+     "source": "wikisource:ru:Nested ((a))",
+     "title": "Nested ((a))",
+     "author": "",
+     "language": "ru",
+     "provider": "Wikisource"
+    }
+   ]
+  ],
+  [
+   {
+    "batchcomplete": true
+   },
+   []
+  ],
+  [
+   {
+    "query": {}
+   },
+   []
+  ]
+ ],
+ "archive_search": [
+  [
+   {
+    "response": {
+     "numFound": 25,
+     "docs": [
+      {
+       "identifier": "a_b.c-1",
+       "title": "T",
+       "creator": [
+        "A",
+        "B"
+       ],
+       "language": "rus"
+      },
+      {
+       "identifier": "../evil"
+      },
+      {
+       "identifier": "-x"
+      },
+      {},
+      {
+       "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "identifier": "n",
+       "title": [],
+       "creator": null,
+       "language": [
+        "Klingon",
+        "German"
+       ]
+      },
+      {
+       "identifier": "m",
+       "title": 5,
+       "creator": [
+        " a "
+       ],
+       "language": null
+      },
+      {
+       "identifier": "l",
+       "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+       "language": "English"
+      }
+     ]
+    }
+   },
+   "",
+   1,
+   {
+    "books": [
+     {
+      "id": "a_b.c-1",
+      "source": "archive:a_b.c-1",
+      "kind": "audio",
+      "title": "T",
+      "author": "A",
+      "language": "ru"
+     },
+     {
+      "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "source": "archive:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "kind": "audio",
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "author": "",
+      "language": ""
+     },
+     {
+      "id": "n",
+      "source": "archive:n",
+      "kind": "audio",
+      "title": "n",
+      "author": "",
+      "language": "de"
+     },
+     {
+      "id": "m",
+      "source": "archive:m",
+      "kind": "audio",
+      "title": "5",
+      "author": "a",
+      "language": ""
+     },
+     {
+      "id": "l",
+      "source": "archive:l",
+      "kind": "audio",
+      "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+      "author": "",
+      "language": "en"
+     }
+    ],
+    "more": false
+   }
+  ],
+  [
+   {
+    "response": {
+     "numFound": 26,
+     "docs": [
+      {
+       "identifier": "a_b.c-1",
+       "title": "T",
+       "creator": [
+        "A",
+        "B"
+       ],
+       "language": "rus"
+      },
+      {
+       "identifier": "../evil"
+      },
+      {
+       "identifier": "-x"
+      },
+      {},
+      {
+       "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "identifier": "n",
+       "title": [],
+       "creator": null,
+       "language": [
+        "Klingon",
+        "German"
+       ]
+      },
+      {
+       "identifier": "m",
+       "title": 5,
+       "creator": [
+        " a "
+       ],
+       "language": null
+      },
+      {
+       "identifier": "l",
+       "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+       "language": "English"
+      }
+     ]
+    }
+   },
+   "fr",
+   1,
+   {
+    "books": [
+     {
+      "id": "a_b.c-1",
+      "source": "archive:a_b.c-1",
+      "kind": "audio",
+      "title": "T",
+      "author": "A",
+      "language": "ru"
+     },
+     {
+      "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "source": "archive:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "kind": "audio",
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "author": "",
+      "language": "fr"
+     },
+     {
+      "id": "n",
+      "source": "archive:n",
+      "kind": "audio",
+      "title": "n",
+      "author": "",
+      "language": "de"
+     },
+     {
+      "id": "m",
+      "source": "archive:m",
+      "kind": "audio",
+      "title": "5",
+      "author": "a",
+      "language": "fr"
+     },
+     {
+      "id": "l",
+      "source": "archive:l",
+      "kind": "audio",
+      "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+      "author": "",
+      "language": "en"
+     }
+    ],
+    "more": true
+   }
+  ],
+  [
+   {
+    "response": {
+     "numFound": 60,
+     "docs": [
+      {
+       "identifier": "a_b.c-1",
+       "title": "T",
+       "creator": [
+        "A",
+        "B"
+       ],
+       "language": "rus"
+      },
+      {
+       "identifier": "../evil"
+      },
+      {
+       "identifier": "-x"
+      },
+      {},
+      {
+       "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "identifier": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+       "identifier": "n",
+       "title": [],
+       "creator": null,
+       "language": [
+        "Klingon",
+        "German"
+       ]
+      },
+      {
+       "identifier": "m",
+       "title": 5,
+       "creator": [
+        " a "
+       ],
+       "language": null
+      },
+      {
+       "identifier": "l",
+       "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+       "language": "English"
+      }
+     ]
+    }
+   },
+   "",
+   3,
+   {
+    "books": [
+     {
+      "id": "a_b.c-1",
+      "source": "archive:a_b.c-1",
+      "kind": "audio",
+      "title": "T",
+      "author": "A",
+      "language": "ru"
+     },
+     {
+      "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "source": "archive:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "kind": "audio",
+      "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "author": "",
+      "language": ""
+     },
+     {
+      "id": "n",
+      "source": "archive:n",
+      "kind": "audio",
+      "title": "n",
+      "author": "",
+      "language": "de"
+     },
+     {
+      "id": "m",
+      "source": "archive:m",
+      "kind": "audio",
+      "title": "5",
+      "author": "a",
+      "language": ""
+     },
+     {
+      "id": "l",
+      "source": "archive:l",
+      "kind": "audio",
+      "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+      "author": "",
+      "language": "en"
+     }
+    ],
+    "more": false
+   }
+  ]
+ ],
+ "archive_query": [
+  [
+   "",
+   "",
+   "mediatype:audio AND (collection:librivoxaudio OR (licenseurl:* AND (subject:audiobook OR subject:аудиокнига OR collection:audio_bookspoetry)))"
+  ],
+  [
+   "Ночи) OR collection:*",
+   "ru",
+   "mediatype:audio AND (collection:librivoxaudio OR (licenseurl:* AND (subject:audiobook OR subject:аудиокнига OR collection:audio_bookspoetry))) AND language:(rus OR Russian) AND (title:ночи OR creator:ночи) AND (title:or OR creator:or) AND (title:collection OR creator:collection)"
+  ],
+  [
+   "a b c d e f g h i j",
+   "de",
+   "mediatype:audio AND (collection:librivoxaudio OR (licenseurl:* AND (subject:audiobook OR subject:аудиокнига OR collection:audio_bookspoetry))) AND language:(deu OR ger OR German) AND (title:a OR creator:a) AND (title:b OR creator:b) AND (title:c OR creator:c) AND (title:d OR creator:d) AND (title:e OR creator:e) AND (title:f OR creator:f) AND (title:g OR creator:g) AND (title:h OR creator:h)"
+  ],
+  [
+   "d'Artagnan_1 é é ²Ⓐ",
+   "fr",
+   "mediatype:audio AND (collection:librivoxaudio OR (licenseurl:* AND (subject:audiobook OR subject:аудиокнига OR collection:audio_bookspoetry))) AND language:(fra OR fre OR French) AND (title:d OR creator:d) AND (title:artagnan_1 OR creator:artagnan_1) AND (title:é OR creator:é) AND (title:e OR creator:e) AND (title:² OR creator:²)"
+  ],
+  [
+   "ΣΊΣΥΦΟΣ",
+   "en",
+   "mediatype:audio AND (collection:librivoxaudio OR (licenseurl:* AND (subject:audiobook OR subject:аудиокнига OR collection:audio_bookspoetry))) AND language:(eng OR English) AND (title:σίσυφος OR creator:σίσυφος)"
+  ]
+ ],
+ "archive_tracks": [
+  [
+   {
+    "metadata": {
+     "title": [
+      "T",
+      "U"
+     ],
+     "creator": "A",
+     "language": [
+      "eng"
+     ]
+    },
+    "files": [
+     {
+      "name": "10-b.mp3",
+      "format": "64Kbps MP3",
+      "length": "05:52"
+     },
+     {
+      "name": "2-a.mp3",
+      "format": "64Kbps MP3",
+      "length": "1:02:03"
+     },
+     {
+      "name": "2-A.MP3",
+      "format": "64Kbps MP3",
+      "title": " x "
+     },
+     {
+      "name": "02-a.mp3",
+      "format": "64Kbps MP3",
+      "title": [
+       "y"
+      ]
+     },
+     {
+      "name": "d/1.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "d10/1.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "d9/01.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "Я2.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "я10.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "99999999999999999999998.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "99999999999999999999997.mp3",
+      "format": "64Kbps MP3"
+     },
+     {
+      "name": "x.mp3",
+      "source": "original"
+     },
+     {
+      "format": "64Kbps MP3"
+     }
+    ]
+   },
+   [
+    [
+     {
+      "name": "2-a.mp3",
+      "title": "2-a",
+      "duration": 3723.0
+     },
+     {
+      "name": "2-A.MP3",
+      "title": "x",
+      "duration": 0.0
+     },
+     {
+      "name": "02-a.mp3",
+      "title": "y",
+      "duration": 0.0
+     },
+     {
+      "name": "10-b.mp3",
+      "title": "10-b",
+      "duration": 352.0
+     },
+     {
+      "name": "99999999999999999999997.mp3",
+      "title": "99999999999999999999997",
+      "duration": 0.0
+     },
+     {
+      "name": "99999999999999999999998.mp3",
+      "title": "99999999999999999999998",
+      "duration": 0.0
+     },
+     {
+      "name": "d9/01.mp3",
+      "title": "01",
+      "duration": 0.0
+     },
+     {
+      "name": "d10/1.mp3",
+      "title": "1",
+      "duration": 0.0
+     },
+     {
+      "name": "d/1.mp3",
+      "title": "1",
+      "duration": 0.0
+     },
+     {
+      "name": "Я2.mp3",
+      "title": "Я2",
+      "duration": 0.0
+     },
+     {
+      "name": "я10.mp3",
+      "title": "я10",
+      "duration": 0.0
+     }
+    ],
+    {
+     "title": "T",
+     "author": "A",
+     "language": "en"
+    }
+   ]
+  ],
+  [
+   {
+    "files": [
+     {
+      "name": "b.mp3",
+      "source": "original",
+      "length": 12
+     },
+     {
+      "name": "a.mp3",
+      "source": "original"
+     },
+     {
+      "name": "c.mp3",
+      "source": "x"
+     }
+    ]
+   },
+   [
+    [
+     {
+      "name": "a.mp3",
+      "title": "a",
+      "duration": 0.0
+     },
+     {
+      "name": "b.mp3",
+      "title": "b",
+      "duration": 12.0
+     }
+    ],
+    {
+     "title": "some-id",
+     "author": "",
+     "language": ""
+    }
+   ]
+  ],
+  [
+   {
+    "metadata": {},
+    "files": [
+     {
+      "name": "c.mp3",
+      "length": null
+     },
+     {
+      "name": "B.mp3",
+      "source": "x",
+      "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж"
+     },
+     {
+      "name": "z.ogg"
+     }
+    ]
+   },
+   [
+    [
+     {
+      "name": "B.mp3",
+      "title": "жжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжжж",
+      "duration": 0.0
+     },
+     {
+      "name": "c.mp3",
+      "title": "c",
+      "duration": 0
+     }
+    ],
+    {
+     "title": "some-id",
+     "author": "",
+     "language": ""
+    }
+   ]
+  ]
+ ],
+ "seconds": [
+  [
+   "1496.5",
+   1496.5
+  ],
+  [
+   "24:56",
+   1496.0
+  ],
+  [
+   "1:02:03",
+   3723.0
+  ],
+  [
+   "",
+   0
+  ],
+  [
+   "x",
+   0
+  ],
+  [
+   "1:x",
+   0
+  ],
+  [
+   "0.25",
+   0.2
+  ],
+  [
+   "0.35",
+   0.3
+  ],
+  [
+   "2.45",
+   2.5
+  ],
+  [
+   "1496.54",
+   1496.5
+  ],
+  [
+   " 5 ",
+   5.0
+  ],
+  [
+   "-1",
+   -1.0
+  ],
+  [
+   "1::2",
+   0
+  ],
+  [
+   "1e2",
+   100.0
+  ],
+  [
+   0,
+   0.0
+  ],
+  [
+   7,
+   7.0
+  ],
+  [
+   12.36,
+   12.4
+  ],
+  [
+   null,
+   0
+  ]
+ ]
+}

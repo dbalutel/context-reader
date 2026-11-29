@@ -19,6 +19,7 @@ use crate::{
     library, lookup,
     passkeys::{self, Challenges},
     storage::{Records, StorageError, Store},
+    store,
 };
 
 const MAX_JSON: usize = 64 * 1024;
@@ -43,6 +44,7 @@ pub struct App {
     pub challenges: Challenges,
     pub lookups: lookup::Cache,
     pub claude: Claude,
+    pub free_books: store::State,
     /// For everything outside except Claude, which has its own timeouts.
     pub client: reqwest::Client,
 }
@@ -56,6 +58,7 @@ impl App {
             challenges: Challenges::default(),
             lookups: lookup::Cache::default(),
             claude,
+            free_books: store::State::default(),
             client: reqwest::Client::builder().build()?,
             config,
         }))
@@ -210,6 +213,7 @@ async fn signed_in(app: &AppState, user: &User, request: &Parts, body: Body, rou
         (["books", id], _) => library::book(app, user, request, body, id).await,
         (["books", id, "file"], _) => library::file(app, user, request, id).await,
         (["books", id, "cover"], _) => library::cover(app, user, request, body, id).await,
+        (["store", route @ ..], _) => store::route(app, user, request, body, route).await,
         (["lookup"], &Method::POST) => lookup::route(app, &request.headers, body).await,
         _ => Err(AppError::not_found("not found")),
     }

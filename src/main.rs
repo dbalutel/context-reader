@@ -1,5 +1,3 @@
-#![cfg_attr(not(test), expect(dead_code, reason = "later tasks use the rest; this fails once nothing is unused"))]
-#![cfg_attr(test, allow(dead_code))]
 
 mod accounts;
 mod claude;
@@ -10,6 +8,7 @@ mod library;
 mod lookup;
 mod passkeys;
 mod storage;
+mod store;
 mod text;
 
 use std::{env, error::Error, net::SocketAddr, process::ExitCode};
@@ -45,6 +44,8 @@ async fn serve(config: Config) -> Result<(), Box<dyn Error>> {
     for folder in ["books", "covers"] {
         std::fs::create_dir_all(config.data.join(folder))?;
     }
+    let app = http::App::new(config)?;
+    let config = &app.config;
     let listener = tokio::net::TcpListener::bind((config.host.as_str(), config.port)).await?;
     println!(
         "Context Reader on http://{}:{} (data: {}, AI: {})",
@@ -53,7 +54,7 @@ async fn serve(config: Config) -> Result<(), Box<dyn Error>> {
         config.data.display(),
         config.api_key.is_some()
     );
-    let app = http::router(http::App::new(config)?);
-    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).await?;
+    tokio::spawn(store::keep_catalog_fresh(app.clone()));
+    axum::serve(listener, http::router(app).into_make_service_with_connect_info::<SocketAddr>()).await?;
     Ok(())
 }

@@ -29,6 +29,23 @@ pub fn field(fields: &Map<String, Value>, name: &str) -> String {
     }
 }
 
+/// Whether a field has a value that Python counts as true: not missing, null, false, zero or empty.
+pub fn is_set(fields: &Map<String, Value>, name: &str) -> bool {
+    match fields.get(name) {
+        None | Some(Value::Null | Value::Bool(false)) => false,
+        Some(Value::Bool(true)) => true,
+        Some(Value::Number(number)) => number.as_f64() != Some(0.0),
+        Some(Value::String(text)) => !text.is_empty(),
+        Some(Value::Array(items)) => !items.is_empty(),
+        Some(Value::Object(fields)) => !fields.is_empty(),
+    }
+}
+
+/// A field as text, or `default` if it isn't set.
+pub fn field_or(fields: &Map<String, Value>, name: &str, default: &str) -> String {
+    if is_set(fields, name) { field(fields, name) } else { default.into() }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
