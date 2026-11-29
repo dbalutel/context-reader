@@ -15,6 +15,7 @@ use serde_json::{Value, json};
 use crate::{
     accounts::{self, Throttle},
     config::Config,
+    passkeys::{self, Challenges},
     storage::{Records, StorageError, Store},
 };
 
@@ -37,11 +38,17 @@ pub struct App {
     pub config: Config,
     pub store: Store,
     pub throttle: Throttle,
+    pub challenges: Challenges,
 }
 
 impl App {
     pub fn new(config: Config) -> AppState {
-        Arc::new(App { store: Store::new(&config.data), throttle: Throttle::default(), config })
+        Arc::new(App {
+            store: Store::new(&config.data),
+            throttle: Throttle::default(),
+            challenges: Challenges::default(),
+            config,
+        })
     }
 }
 
@@ -171,6 +178,9 @@ async fn dispatch(app: &AppState, peer: SocketAddr, request: &Parts, body: Body)
                 "passkeys": true,
             }),
         )),
+        ["api", "auth", action] if method == Method::POST && action.starts_with("passkey-") => {
+            passkeys::route(app, peer, &request.headers, body, action, user).await
+        }
         ["api", "auth", action] if method == Method::GET || method == Method::POST => {
             accounts::route(app, peer, request, body, action, user).await
         }

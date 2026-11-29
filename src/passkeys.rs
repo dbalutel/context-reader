@@ -3,14 +3,23 @@
 //! `webauthn-rs-core` checks ES256 and RS256 passkeys. It rejects every EdDSA key, so `passkey-auth`, a much newer
 //! library pinned to the version we reviewed, checks those and nothing else.
 
-use std::time::Duration;
+use std::{
+    collections::HashMap,
+    net::SocketAddr,
+    sync::{Mutex, PoisonError},
+    time::Duration,
+};
 
+use axum::{
+    body::Body,
+    http::{HeaderMap, StatusCode, header},
+};
 use base64::{
     Engine, alphabet,
     engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig, general_purpose::URL_SAFE_NO_PAD},
 };
 use passkey_auth::{Challenge, CosePublicKey, CredentialId, PasskeyCredential, Webauthn};
-use serde_json::Value;
+use serde_json::{Value, json};
 use url::Url;
 use webauthn_rs_core::{
     WebauthnCore,
@@ -20,6 +29,13 @@ use webauthn_rs_core::{
         COSEAlgorithm, COSEKey, Credential, ParsedAttestation, PublicKeyCredential, RegisterPublicKeyCredential,
         RegisteredExtensions, RegistrationState, UserVerificationPolicy,
     },
+};
+
+use crate::{
+    accounts::{User, check_throttle, client_ip, is_https, now, now_ms, random, start_session},
+    http::{AppError, AppState, Reply, json_body, json_reply},
+    storage::{JsonFile, Records},
+    text::{field, strip},
 };
 
 /// The key types Python's `webauthn` 3.0.1 offers by default, in its order.
@@ -142,8 +158,12 @@ fn core(rp: &RelyingParty) -> Result<WebauthnCore, PasskeyError> {
     ))
 }
 
-fn eddsa_core(rp: &RelyingParty) -> Webauthn {
-    Webauthn::new(&rp.id, "Context Reader", &rp.origin).require_user_verification(true)
+fn eddsa_core(rp: &RelyingParty) -> Result<Webauthn, PasskeyError> {
+    // `Webauthn::new` panics on these in debug builds. Browsers don't allow passkeys on them anyway.
+    if rp.id.is_empty() || rp.id.contains([':', '/']) {
+        return Err(rejected("passkeys need a domain name"));
+    }
+    Ok(Webauthn::new(&rp.id, "Context Reader", &rp.origin).require_user_verification(true))
 }
 
 /// `webauthn-rs-core` makes its own challenge, so put ours in the state it checks against.
@@ -222,7 +242,7 @@ pub fn verify_login(
             };
             // with no stored backup flags, it accepts either eligibility, like the code below
             let known = PasskeyCredential::new(stored_id, CosePublicKey(key), stored.count);
-            return Ok(eddsa_core(rp).finish_authentication(&state, &response, &known)?.new_counter);
+            return Ok(eddsa_core(rp)?.finish_authentication(&state, &response, &known)?.new_counter);
         }
     };
     let known = Credential {
@@ -284,7 +304,7 @@ pub fn verify_registration(
             attestation_object: URL_SAFE_NO_PAD.encode(attestation_object),
             client_data_json: URL_SAFE_NO_PAD.encode(client_data),
         };
-        let verified = eddsa_core(rp).finish_registration(&state, &response)?;
+        let verified = eddsa_core(rp)?.finish_registration(&state, &response)?;
         return Ok(StoredPasskey {
             id: URL_SAFE_NO_PAD.encode(verified.id.0),
             key: URL_SAFE_NO_PAD.encode(verified.public_key_cose.0),
@@ -336,6 +356,242 @@ fn attested_key(attestation_object: &[u8]) -> Result<(String, Vec<u8>), PasskeyE
     let mut keys = serde_cbor_2::Deserializer::from_slice(rest).into_iter::<Cbor>();
     keys.next().and_then(Result::ok).ok_or(PasskeyError::Malformed)?;
     Ok((format.clone(), rest[..keys.byte_offset()].to_vec()))
+}
+
+// ---------- challenges ----------
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Purpose {
+    Login,
+    Add,
+}
+
+const CHALLENGE_SECONDS: f64 = 300.0;
+
+struct Issued {
+    purpose: Purpose,
+    /// The account adding a passkey. Nobody is signed in yet when signing in.
+    user: Option<String>,
+    expires: f64,
+}
+
+/// Challenges waiting for a response. Times are in seconds.
+#[derive(Default)]
+pub struct Challenges {
+    issued: Mutex<HashMap<Vec<u8>, Issued>>,
+}
+
+impl Challenges {
+    #[cfg(test)]
+    fn len(&self) -> usize {
+        self.issued.lock().unwrap().len()
+    }
+
+    pub fn issue(&self, purpose: Purpose, user: Option<&str>, now: f64) -> Result<[u8; 32], AppError> {
+        let challenge = random::<32>()?;
+        let mut issued = self.issued.lock().unwrap_or_else(PoisonError::into_inner);
+        issued.retain(|_, entry| entry.expires >= now);
+        let entry = Issued { purpose, user: user.map(Into::into), expires: now + CHALLENGE_SECONDS };
+        issued.insert(challenge.to_vec(), entry);
+        Ok(challenge)
+    }
+
+    /// The challenge this response answers, if it was issued for this purpose and account. Any answer uses it up.
+    pub fn take(
+        &self,
+        credential: &Value,
+        purpose: Purpose,
+        user: Option<&str>,
+        now: f64,
+    ) -> Result<Option<Vec<u8>>, PasskeyError> {
+        let response = credential.get("response").ok_or(PasskeyError::Malformed)?;
+        let client = bytes(response, "clientDataJSON")?;
+        let client: Value = serde_json::from_slice(&client).map_err(|_| PasskeyError::Malformed)?;
+        let challenge = bytes(&client, "challenge")?;
+        let entry = self.issued.lock().unwrap_or_else(PoisonError::into_inner).remove(&challenge);
+        let valid = entry.is_some_and(|e| e.purpose == purpose && e.user.as_deref() == user && e.expires >= now);
+        Ok(valid.then_some(challenge))
+    }
+}
+
+/// The passkey domain and origin: the address the browser used, as Caddy passed it on.
+pub fn relying_party(headers: &HeaderMap) -> RelyingParty {
+    let host = headers.get(header::HOST).and_then(|host| host.to_str().ok()).unwrap_or_default();
+    let address = host.rsplit('@').next().unwrap_or_default();
+    let name = match address.strip_prefix('[') {
+        Some(ipv6) => ipv6.split(']').next(),
+        None => address.split(':').next(),
+    };
+    let scheme = if is_https(headers) { "https" } else { "http" };
+    RelyingParty { id: name.unwrap_or_default().to_lowercase(), origin: format!("{scheme}://{host}") }
+}
+
+// ---------- routes ----------
+
+pub async fn route(
+    app: &AppState,
+    peer: SocketAddr,
+    headers: &HeaderMap,
+    body: Body,
+    action: &str,
+    user: Option<User>,
+) -> Reply {
+    let rp = relying_party(headers);
+    match action {
+        "passkey-login-options" => return login_options(app, &rp),
+        "passkey-login" => return login(app, peer, &rp, headers, body).await,
+        _ => {}
+    }
+    let user = user.ok_or_else(AppError::sign_in)?;
+    match action {
+        "passkey-options" => add_options(app, &rp, &user),
+        "passkey-add" => add(app, &rp, &user, headers, body).await,
+        "passkey-remove" => remove(app, &user, headers, body).await,
+        _ => Err(AppError::not_found("not found")),
+    }
+}
+
+fn malformed(_: PasskeyError) -> AppError {
+    AppError::bad_request("That passkey response is malformed.")
+}
+
+fn expired() -> AppError {
+    AppError::bad_request("The passkey request expired. Try again.")
+}
+
+fn passkeys(user: &Value) -> impl Iterator<Item = &Value> {
+    user.get("passkeys").and_then(Value::as_array).into_iter().flatten()
+}
+
+fn login_options(app: &AppState, rp: &RelyingParty) -> Reply {
+    let challenge = app.challenges.issue(Purpose::Login, None, now())?;
+    Ok(json_reply(
+        StatusCode::OK,
+        &json!({
+            "challenge": URL_SAFE_NO_PAD.encode(challenge),
+            "timeout": 60000,
+            "rpId": rp.id,
+            "allowCredentials": [],
+            "userVerification": "required", // Face ID, fingerprint or device PIN every time
+        }),
+    ))
+}
+
+async fn login(app: &AppState, peer: SocketAddr, rp: &RelyingParty, headers: &HeaderMap, body: Body) -> Reply {
+    let ip = client_ip(headers, peer);
+    check_throttle(app, &ip)?;
+    let fields = json_body(headers, body).await?;
+    let credential = fields.get("credential").unwrap_or(&Value::Null);
+    let challenge = app.challenges.take(credential, Purpose::Login, None, now()).map_err(malformed)?;
+    let challenge = challenge.ok_or_else(expired)?;
+
+    let failed = |message: &str| {
+        app.throttle.note_failure(&ip, now());
+        AppError::new(StatusCode::UNAUTHORIZED, message)
+    };
+    let unknown = || failed("This passkey isn't set up here. Sign in with your password, then add it under Account.");
+    let unverified = || failed("That passkey couldn't be verified. Try again, or sign in with your password.");
+
+    let users = app.store.read(JsonFile::Users)?;
+    let id = credential.get("id").filter(|id| id.is_string());
+    let found = users.iter().find_map(|(key, user)| Some((key, passkeys(user).find(|pk| pk.get("id") == id)?)));
+    let (key, passkey) = found.filter(|_| id.is_some()).ok_or_else(unknown)?;
+    let verified = StoredPasskey::from_json(passkey)
+        .ok_or_else(|| rejected("the stored passkey is invalid"))
+        .and_then(|stored| verify_login(rp, credential, &challenge, &stored));
+    let new_count = verified.map_err(|e| {
+        eprintln!("passkey sign-in rejected: {e}");
+        unverified()
+    })?;
+
+    let user = app.store.update(|tx| {
+        // The file may have changed since: the passkey may be gone, or another sign-in may have raised its count.
+        let record = tx.edit(JsonFile::Users)?.get_mut(key).and_then(Value::as_object_mut).ok_or_else(unknown)?;
+        let stored = record.get_mut("passkeys").and_then(Value::as_array_mut);
+        let stored = stored.into_iter().flatten().find(|pk| pk.get("id") == id).ok_or_else(unknown)?;
+        let count = stored["count"].as_u64().unwrap_or(0);
+        if (count > 0 || new_count > 0) && u64::from(new_count) <= count {
+            return Err(unverified());
+        }
+        stored["count"] = new_count.into();
+        stored["lastUsed"] = now_ms().into();
+        Ok(User { key: key.clone(), record: record.clone() })
+    })?;
+    start_session(app, &user, headers)
+}
+
+fn add_options(app: &AppState, rp: &RelyingParty, user: &User) -> Reply {
+    let challenge = app.challenges.issue(Purpose::Add, Some(user.id()), now())?;
+    let record = Value::Object(user.record.clone());
+    let existing: Vec<Value> = passkeys(&record).map(|pk| json!({"id": pk["id"], "type": "public-key"})).collect();
+    let algorithms = ALGORITHMS.map(|alg| json!({"type": "public-key", "alg": alg as i64}));
+    Ok(json_reply(
+        StatusCode::OK,
+        &json!({
+            "rp": {"name": "Context Reader", "id": rp.id},
+            "user": {"id": URL_SAFE_NO_PAD.encode(user.id()), "name": user.name(), "displayName": user.name()},
+            "challenge": URL_SAFE_NO_PAD.encode(challenge),
+            "pubKeyCredParams": algorithms,
+            "timeout": 60000,
+            "excludeCredentials": existing,
+            "authenticatorSelection": {
+                "residentKey": "required",
+                "requireResidentKey": true,
+                "userVerification": "required",
+            },
+            "attestation": "none",
+        }),
+    ))
+}
+
+async fn add(app: &AppState, rp: &RelyingParty, user: &User, headers: &HeaderMap, body: Body) -> Reply {
+    let fields = json_body(headers, body).await?;
+    let credential = fields.get("credential").unwrap_or(&Value::Null);
+    let challenge = app.challenges.take(credential, Purpose::Add, Some(user.id()), now()).map_err(malformed)?;
+    let new = verify_registration(rp, credential, &challenge.ok_or_else(expired)?).map_err(|e| {
+        eprintln!("passkey not added: {e}");
+        AppError::bad_request("That passkey couldn't be added. Try again.")
+    })?;
+    let name = match fields.get("name") {
+        None | Some(Value::Null) => String::new(),
+        Some(_) => field(&fields, "name"),
+    };
+    let name = if name.is_empty() { "Passkey" } else { strip(&name) };
+    let name: String = name.chars().take(40).collect();
+    change_user(app, user, |users, key| {
+        if users.values().flat_map(passkeys).any(|pk| pk["id"] == new.id) {
+            return Err(AppError::new(StatusCode::CONFLICT, "This passkey is already set up."));
+        }
+        let passkey = json!({"id": new.id, "key": new.key, "count": new.count, "name": name, "created": now_ms()});
+        let record = users.get_mut(key).and_then(Value::as_object_mut).ok_or_else(AppError::sign_in)?;
+        match record.entry("passkeys").or_insert_with(|| json!([])) {
+            Value::Array(list) => list.push(passkey),
+            _ => return Err(AppError::Internal("an account's passkeys in users.json aren't a list".into())),
+        }
+        Ok(())
+    })
+}
+
+async fn remove(app: &AppState, user: &User, headers: &HeaderMap, body: Body) -> Reply {
+    let id = field(&json_body(headers, body).await?, "id");
+    change_user(app, user, |users, key| {
+        let record = users.get_mut(key).and_then(Value::as_object_mut).ok_or_else(AppError::sign_in)?;
+        if let Some(list) = record.entry("passkeys").or_insert_with(|| json!([])).as_array_mut() {
+            list.retain(|pk| pk["id"] != id);
+        }
+        Ok(())
+    })
+}
+
+/// Change users.json, then reply with this account as it is now.
+fn change_user(app: &AppState, user: &User, change: impl FnOnce(&mut Records, &str) -> Result<(), AppError>) -> Reply {
+    let record = app.store.update(|tx| {
+        let users = tx.edit(JsonFile::Users)?;
+        change(users, &user.key)?;
+        users.get(&user.key).and_then(Value::as_object).cloned().ok_or_else(AppError::sign_in)
+    })?;
+    let user = User { key: user.key.clone(), record };
+    Ok(json_reply(StatusCode::OK, &json!({"user": user.public()})))
 }
 
 #[cfg(test)]
