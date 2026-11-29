@@ -275,6 +275,62 @@ class ServerTest(unittest.TestCase):
             ('Война и мир', 'Толстой', 'wikisource:ru:Война и мир (Толстой)'),
             ('Указ Президента', '', 'wikisource:ru:Указ Президента')])
 
+    def test_gutenberg_down_falls_back_to_the_mirror(self):
+        import csv as csvmod
+        import gzip
+        rows = [['Text#', 'Type', 'Issued', 'Title', 'Language', 'Authors'],
+                ['2229', 'Text', '2000-01-01', 'Faust: Der Tragödie erster Teil', 'de',
+                 'Goethe, Johann Wolfgang von, 1749-1832; Taylor, Bayard [Translator]'],
+                ['14591', 'Text', '2005-01-01', 'Faust: A Tragedy\nPart 1', 'en', 'Goethe, Johann Wolfgang von, 1749-1832'],
+                ['19506', 'Sound', '2006-01-01', 'Faust (audio)', 'de', 'Goethe'],
+                ['30', 'Text', '1990-01-01', 'Kinder- und Hausmärchen', 'de; en', 'Grimm, Jacob, 1785-1863'],
+                ['10', 'Text', '1990-01-01', 'The Story of Faust', 'en', 'Anonymous']]
+        buf = io.StringIO()
+        csvmod.writer(buf).writerows(rows)
+        urls = []
+
+        def fake_get(url, timeout=20):
+            urls.append(url)
+            if url.startswith(server.GUTENBERG):
+                raise urllib.error.HTTPError(url, 503, 'Service Unavailable', {}, None)
+            if url.endswith('pg_catalog.csv.gz'):
+                return io.BytesIO(gzip.compress(buf.getvalue().encode()))
+            if url.endswith('pg2229-images-3.epub'):
+                raise urllib.error.HTTPError(url, 404, 'Not Found', {}, None)
+            return io.BytesIO(b'PK\x03\x04 epub')
+        orig = server.http_get
+        server.http_get = fake_get
+        server._store_cache.clear()
+        server.CATALOG.unlink(missing_ok=True)
+        try:
+            with self.assertRaises(FileNotFoundError, msg='no catalog yet: the search fails fast, never downloads'):
+                server.store_search('faust', '', 1)
+            server.refresh_catalog()
+            server.refresh_catalog()  # fresh: not downloaded again
+            self.assertEqual(sum(u.endswith('pg_catalog.csv.gz') for u in urls), 2, 'gutenberg.org, then the mirror')
+            urls.clear()
+            server._gutenberg_down_until = 0
+            faust = server.store_search('FAUST goethe', '', 1)
+            down = len(urls)
+            german = server.store_search('', 'de', 1)
+            ranked = server.store_search('faust', '', 1)
+            self.assertEqual(len(urls), down, 'gutenberg.org is skipped for a while after it fails')
+            dest = Path(os.environ['READER_DATA']) / 'mirror.epub'
+            server.download_epub(2229, dest)
+        finally:
+            server.http_get = orig
+            server._gutenberg_down_until = 0
+            server.CATALOG.unlink(missing_ok=True)
+        self.assertEqual([(b['id'], b['title'], b['author'], b['language']) for b in faust['books']], [
+            (2229, 'Faust: Der Tragödie erster Teil', 'Goethe, Johann Wolfgang von', 'de'),
+            (14591, 'Faust: A Tragedy Part 1', 'Goethe, Johann Wolfgang von', 'en')])
+        self.assertEqual([b['id'] for b in german['books']], [30, 2229], 'lowest numbers first, audio left out')
+        self.assertEqual([b['id'] for b in ranked['books']], [2229, 14591, 10], 'titles starting with the query first')
+        self.assertEqual(dest.read_bytes(), b'PK\x03\x04 epub')
+        self.assertEqual(urls[-2:], [server.GUTENBERG + '/cache/epub/2229/pg2229-images.epub',
+                                     server.GUTENBERG_MIRROR + '/cache/epub/2229/pg2229-images.epub'],
+                         'a 404 tries the next format; a 503 tries the mirror')
+
     def test_store_add_and_search(self):
         c = self.ann
         self.assertEqual(c.req('GET', '/api/store?lang=xx')[0], 400)
@@ -286,7 +342,8 @@ class ServerTest(unittest.TestCase):
         def fake_download(gid, dest):
             downloads.append(gid)
             dest.write_bytes(b'PK\x03\x04 epub')
-        orig = server.download_epub, server.store_cover, server.store_search
+        orig = server.download_epub, server.store_cover, server.store_search, server.wikisource_search
+        server.wikisource_search = lambda q, lang: []
         server.download_epub = fake_download
         server.store_cover = lambda gid: b'\xff\xd8 jpeg'
         server.store_search = lambda q, lang, page: {'more': False, 'books': [
@@ -298,7 +355,7 @@ class ServerTest(unittest.TestCase):
             _, found, _ = c.req('GET', '/api/store?q=faust&lang=de')
             _, cover, headers = c.req('GET', '/api/store/98765/cover')
         finally:
-            server.download_epub, server.store_cover, server.store_search = orig
+            server.download_epub, server.store_cover, server.store_search, server.wikisource_search = orig
         self.assertEqual(code, 201)
         self.assertEqual((meta['title'], meta['author'], meta['language'], meta['source'], meta['hasCover']),
                          ('Faust', 'Goethe', 'de', 'gutenberg:98765', True))
@@ -331,14 +388,15 @@ class ServerTest(unittest.TestCase):
             code2, again, _ = c.req('POST', '/api/store/wikisource', {'lang': 'ru', 'page': ws_book['id']})
             _, owned, _ = c.req('GET', '/api/store?q=%D0%BC%D0%B8%D1%80&lang=ru')
             bad = [c.req('POST', '/api/store/wikisource', body)[0] for body in (
-                {'lang': 'en', 'page': 'Hamlet'}, {'lang': 'ru', 'page': ''}, {'lang': 'ru', 'page': 'ЭСБЕ/Давыдов'})]
+                {'lang': 'xx', 'page': 'Hamlet'}, {'lang': 'ru', 'page': ''}, {'lang': 'ru', 'page': 'ЭСБЕ/Давыдов'})]
         finally:
             server.store_search, server.wikisource_search, server.download_wikisource = orig
         self.assertEqual([b['source'] for b in ru['books']], ['gutenberg:7', ws_book['source']], 'Gutenberg first, then Wikisource')
         self.assertTrue(ru['more'])
-        self.assertEqual([b['source'] for b in ru2['books'] + de['books'] + browse['books']], ['gutenberg:7'] * 3,
-                         'Wikisource only on the first page of a Russian or Romanian search')
-        self.assertEqual(searched, [('мир', 'ru'), ('мир', 'ru')])
+        self.assertEqual([b['source'] for b in de['books']], ['gutenberg:7', ws_book['source']], 'every language')
+        self.assertEqual([b['source'] for b in ru2['books'] + browse['books']], ['gutenberg:7'] * 2,
+                         'Wikisource only on the first page of a search')
+        self.assertEqual(searched, [('мир', 'ru'), ('faust', 'de'), ('мир', 'ru')])
         self.assertEqual(code, 201)
         self.assertEqual((meta['title'], meta['author'], meta['language'], meta['source']),
                          ('Война и мир', 'Толстой', 'ru', ws_book['source']))

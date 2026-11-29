@@ -8,7 +8,9 @@ Create an account:           READER_DATA=... python3 server.py add-user NAME
 Reset a forgotten password:  READER_DATA=... python3 server.py set-password NAME
 Turn off sign-ups from the app with READER_SIGNUPS=closed (accounts then come from add-user).
 """
+import csv
 import getpass
+import gzip
 import hashlib
 import hmac
 import http.cookies
@@ -399,17 +401,31 @@ def shape(data, lines, source, final=True):
 # ---------- store (Project Gutenberg) ----------
 
 GUTENBERG = 'https://www.gutenberg.org'
+GUTENBERG_MIRROR = 'https://gutenberg.pglaf.org'  # same files and covers, refreshed weekly, but no search
+CATALOG = DATA / 'pg_catalog.csv.gz'  # the mirror's list of every book, for searching while gutenberg.org is down
 STORE_LANGS = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ro')
 LANG_BY_NAME = {'English': 'en', 'German': 'de', 'French': 'fr', 'Spanish': 'es', 'Italian': 'it',
                 'Russian': 'ru', 'Romanian': 'ro', 'Portuguese': 'pt', 'Dutch': 'nl', 'Latin': 'la', 'Finnish': 'fi'}
 ATOM = {'a': 'http://www.w3.org/2005/Atom'}
-WIKISOURCE_LANGS = ('ru', 'ro')  # Gutenberg has few books in these; Wikisource has the classics
 _store_cache = {}  # (q, lang, page) -> (time, result)
+_gutenberg_down_until = 0  # skip gutenberg.org's search for a while after it fails
+_catalog = {'mtime': 0, 'rows': []}
+_catalog_lock = threading.Lock()
 
 
 def http_get(url, timeout=20):
     req = urllib.request.Request(url, headers={'User-Agent': 'ContextReader/1.0 (self-hosted e-reader)'})
     return urllib.request.urlopen(req, timeout=timeout)
+
+
+def gutenberg_get(path, timeout=20):
+    """GET a file from gutenberg.org, or from its mirror when the main site is down or unreachable."""
+    try:
+        return http_get(GUTENBERG + path, timeout)
+    except OSError as e:  # HTTPError, URLError and timeouts
+        if getattr(e, 'code', None) == 404:
+            raise
+    return http_get(GUTENBERG_MIRROR + path, timeout)
 
 
 def parse_opds(xml_bytes, lang):
@@ -431,19 +447,79 @@ def parse_opds(xml_bytes, lang):
 
 
 def store_search(q, lang, page):
+    global _gutenberg_down_until
     key = (q.casefold(), lang, page)
     hit = _store_cache.get(key)
     if hit and time.time() - hit[0] < 6 * 3600:
         return hit[1]
+    if time.time() < _gutenberg_down_until:
+        return catalog_search(q, lang, page)
     query = ' '.join(x for x in (q, f'l.{lang}' if lang else '') if x)
     url = f'{GUTENBERG}/ebooks/search.opds/?' + urllib.parse.urlencode(
         {'query': query, 'sort_order': 'downloads', 'start_index': 1 + 25 * (page - 1)})
-    with http_get(url) as res:
-        result = parse_opds(res.read(MAX_JSON * 32), lang)
+    try:
+        with http_get(url) as res:
+            result = parse_opds(res.read(MAX_JSON * 32), lang)
+    except Exception as e:  # down for maintenance, unreachable, or a broken reply
+        print('gutenberg.org search failed, using the mirror catalog:', repr(e), flush=True)
+        _gutenberg_down_until = time.time() + 600
+        return catalog_search(q, lang, page)  # not cached: gutenberg.org's own search is better once it is back
     if len(_store_cache) > 500:
         _store_cache.clear()
     _store_cache[key] = (time.time(), result)
     return result
+
+
+def refresh_catalog():
+    """Download Gutenberg's catalog when it is missing or a week old (5.6 MB; the mirror can be slow, so not mid-search)."""
+    if CATALOG.exists() and time.time() - CATALOG.stat().st_mtime < 7 * 86400:
+        return
+    with gutenberg_get('/cache/epub/feeds/pg_catalog.csv.gz', timeout=120) as res:
+        data = res.read(64 << 20)
+    if data[:2] != b'\x1f\x8b':
+        raise ValueError('catalog is not gzip')
+    tmp = CATALOG.with_suffix('.tmp')
+    tmp.write_bytes(data)
+    tmp.replace(CATALOG)
+
+
+def keep_catalog_fresh():
+    while True:
+        try:
+            refresh_catalog()
+        except Exception as e:  # an old catalog, if any, keeps working
+            print('catalog refresh failed:', repr(e), flush=True)
+        time.sleep(6 * 3600)
+
+
+def catalog_rows():
+    """Every Gutenberg text as (id, title, languages, author, search text), from the mirror's weekly catalog."""
+    with _catalog_lock:
+        mtime = CATALOG.stat().st_mtime  # FileNotFoundError until the first download: the store reports it is unreachable
+        if _catalog['mtime'] != mtime:
+            rows = []
+            with gzip.open(CATALOG, 'rt', encoding='utf-8', newline='') as f:
+                for r in csv.DictReader(f):
+                    if r.get('Type') != 'Text' or not (r.get('Text#') or '').isdigit():
+                        continue
+                    title = ' '.join((r.get('Title') or '').split())[:300]
+                    authors = r.get('Authors') or ''
+                    # "Goethe, Johann Wolfgang von, 1749-1832; Taylor, Bayard [Translator]" -> "Goethe, Johann Wolfgang von"
+                    author = re.sub(r'(,\s*(BCE?\s*)?[\d?].*|\s*\[.*)$', '', authors.split(';')[0].strip())[:300]
+                    langs = tuple(x.strip() for x in (r.get('Language') or 'en').split(';'))
+                    rows.append((int(r['Text#']), title, langs, author, f'{title} {authors}'.casefold()))
+            _catalog.update(mtime=mtime, rows=sorted(rows))
+        return _catalog['rows']
+
+
+def catalog_search(q, lang, page):
+    """Search the mirror's catalog. It has no download counts, so older (lower-numbered) books, mostly the classics, come first."""
+    words = q.casefold().split()
+    found = [r for r in catalog_rows() if (not lang or lang in r[2]) and all(w in r[4] for w in words)]
+    found.sort(key=lambda r: not r[1].casefold().startswith(' '.join(words)))  # titles that start with the query first
+    books = [{'id': gid, 'source': f'gutenberg:{gid}', 'title': title, 'language': lang or langs[0], 'author': author}
+             for gid, title, langs, author, _ in found[25 * (page - 1):25 * page]]
+    return {'books': books, 'more': len(found) > 25 * page}
 
 
 def wikisource_search(q, lang):
@@ -460,7 +536,7 @@ def wikisource_search(q, lang):
     books = []
     for page in sorted(pages, key=lambda p: p.get('index', 0)):
         name = page['title']
-        if '/' in name or 'pageprops' in page:  # subpages (chapters, encyclopedia articles) and disambiguation
+        if '/' in name or 'pageprops' in page or re.match(r'[A-ZÄÖÜ]{2,}:', name):  # chapters, encyclopedia articles, disambiguation
             continue
         m = re.fullmatch(r'(.+?)\s*\(([^()]+)\)', name)  # "Война и мир (Толстой)", "Садко (А. К. Толстой; перевод)"
         title, author = (m.group(1), m.group(2).split(';')[0].strip()) if m else (name, '')
@@ -475,7 +551,7 @@ def store_cover(gid):
     path = STORE_COVERS / f'{gid}.jpg'
     if not path.exists():
         try:
-            with http_get(f'{GUTENBERG}/cache/epub/{gid}/pg{gid}.cover.medium.jpg') as res:
+            with gutenberg_get(f'/cache/epub/{gid}/pg{gid}.cover.medium.jpg') as res:
                 data = res.read(MAX_COVER)
         except urllib.error.HTTPError as e:
             if e.code != 404:
@@ -487,9 +563,9 @@ def store_cover(gid):
     return data or None
 
 
-def save_epub(url, dest, timeout=60):
+def save_epub(url, dest, timeout=60, get=http_get):
     """Stream an EPUB from `url` to `dest`, refusing anything too large or not a zip."""
-    with http_get(url, timeout=timeout) as res, open(dest, 'wb') as f:
+    with get(url, timeout=timeout) as res, open(dest, 'wb') as f:
         total = 0
         while chunk := res.read(1 << 20):
             total += len(chunk)
@@ -503,9 +579,9 @@ def save_epub(url, dest, timeout=60):
 
 def download_epub(gid, dest):
     """Save Gutenberg book `gid` as EPUB at `dest`, trying the richest format first."""
-    for variant in ('epub3.images', 'epub.images', 'epub.noimages'):
+    for variant in ('-images-3', '-images', ''):  # EPUB 3 with images, EPUB 2 with images, no images
         try:
-            return save_epub(f'{GUTENBERG}/ebooks/{gid}.{variant}', dest)
+            return save_epub(f'/cache/epub/{gid}/pg{gid}{variant}.epub', dest, get=gutenberg_get)
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
@@ -933,7 +1009,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             print('store search failed:', repr(e), flush=True)
             return self.error(502, 'Project Gutenberg could not be reached. Try again in a moment.')
-        if q and lang in WIKISOURCE_LANGS and page == '1':
+        if q and lang and page == '1':
             try:
                 result = {**result, 'books': result['books'] + wikisource_search(q, lang)}
             except Exception as e:  # Gutenberg's results still show
@@ -1006,7 +1082,7 @@ class Handler(BaseHTTPRequestHandler):
     def wikisource_add(self):
         p = self.json_body()
         lang, page = str(p.get('lang', '')), str(p.get('page', '')).strip()
-        if lang not in WIKISOURCE_LANGS or not 0 < len(page) <= 255 or '/' in page:
+        if lang not in STORE_LANGS or not 0 < len(page) <= 255 or '/' in page:
             raise ValueError('invalid Wikisource page')
         done = self.store_import(f'wikisource:{lang}:{page}', 'wikisource.epub',
                                  lambda dest: download_wikisource(lang, page, dest),
@@ -1135,6 +1211,7 @@ def main():
     host = os.environ.get('READER_HOST', '127.0.0.1')
     port = int(os.environ.get('READER_PORT', '8095'))
     print(f'Context Reader on http://{host}:{port} (data: {DATA}, AI: {AI_ENABLED})', flush=True)
+    threading.Thread(target=keep_catalog_fresh, daemon=True).start()
     ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 

@@ -1053,7 +1053,7 @@ const searchStore = async reset => {
             ? (storeState.q ? `No ${audio ? 'audiobooks' : 'books'} found for “${storeState.q}”.` : `No ${audio ? 'audiobooks' : 'books'} in this language yet.`)
             : storeState.anyLang && storeState.page === 1 ? `Nothing in ${name} for “${storeState.q}”. Showing all languages.`
             : !res.more && storeState.page === 1 && !storeState.q && res.books.length < 25
-                ? audio ? `There are only a few free audiobooks in ${name}.` : `Project Gutenberg has only a few books in ${name}.${['ru', 'ro'].includes(storeState.lang) ? ' Search by title or author to find more on Wikisource.' : ''}` : ''
+                ? audio ? `There are only a few free audiobooks in ${name}.` : `Project Gutenberg has only a few books in ${name}. Search by title or author to find more on Wikisource.` : ''
     } catch (e) {
         if (seq === storeState.seq) status.textContent = e.message
     }
@@ -1073,7 +1073,7 @@ const renderStoreKind = () => {
     $('#store-q').placeholder = audio ? 'Search audiobook titles and authors' : 'Search titles and authors'
     $('#store-credit').textContent = audio
         ? 'Free audiobooks from LibriVox and openly licensed recordings on the Internet Archive, streamed as you listen.'
-        : 'Public-domain books from Project Gutenberg, free to read and share.'
+        : 'Public-domain books from Project Gutenberg and Wikisource, free to read and share.'
 }
 for (const b of $('#store-kind').children) b.addEventListener('click', () => {
     storeState.kind = b.dataset.kind
