@@ -136,6 +136,17 @@ that `webauthn==3.0.1` offers by default when a passkey is created, since the st
   details it needs but we don't store must have safe, justified values. Don't invent security properties.
 - If it doesn't fit, use a maintained lower-level WebAuthn verification library with established cryptography
   libraries. Don't implement cryptographic primitives. If neither option works, stop and ask the owner.
+- **Result of the check:** `webauthn-rs-core` 0.6.2 works for ES256 and RS256 but rejects every EdDSA key, so the
+  lower-level option, `passkey-auth`, checks EdDSA keys only. It's pinned to exactly 0.3.2, which came out on
+  2026-11-29 and had 2 downloads then. That's why it's limited to the keys that need it. Read the code before
+  changing the version. For every key type, Rust's results match Python's on made-up sign-ins, and
+  Python can verify sign-ins for passkeys registered in Rust. `tests/compat/make_passkeys.py` makes new cases for each
+  test run, because the repo's secret scanner flags saved ones.
+- **Stricter than Python (found in the check, my calls):**
+  - Responses with `crossOrigin: true` are refused. Other sites can't embed the app because of its CSP
+    (`frame-ancestors 'self'`), so normal use never sends this.
+  - RS256 keys must be 2048-bit with a 3-byte exponent. `check-data` finds any stored key that Rust can't load. If it
+    finds one, don't switch; ask the owner.
 - **Attestation (the owner's choice, an intentional difference):** accept `none`, `packed` and `fido-u2f` when they
   pass the library's checks, which may be stricter than Python's. Reject `tpm`, `apple`, `android-key` and
   `android-safetynet` with today's "couldn't be added" message, before calling the library. `webauthn-rs-core`

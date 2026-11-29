@@ -1,0 +1,18 @@
+[package]
+name = "context-reader"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+ed25519-dalek = "3"
+passkey-auth = "=0.3.2"
+serde = "1.0.229"
+serde_cbor_2 = "0.13"
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+url = "2"
+webauthn-rs-core = "=0.6.2"
+webauthn-rs-proto = "=0.6.2"
