@@ -5,6 +5,7 @@ mod accounts;
 mod cli;
 mod config;
 mod http;
+mod library;
 mod passkeys;
 mod storage;
 mod text;

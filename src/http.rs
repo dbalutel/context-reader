@@ -13,8 +13,9 @@ use percent_encoding::percent_decode_str;
 use serde_json::{Value, json};
 
 use crate::{
-    accounts::{self, Throttle},
+    accounts::{self, Throttle, User},
     config::Config,
+    library,
     passkeys::{self, Challenges},
     storage::{Records, StorageError, Store},
 };
@@ -184,10 +185,23 @@ async fn dispatch(app: &AppState, peer: SocketAddr, request: &Parts, body: Body)
         ["api", "auth", action] if method == Method::GET || method == Method::POST => {
             accounts::route(app, peer, request, body, action, user).await
         }
-        ["api", ..] if user.is_none() => Err(AppError::sign_in()),
-        ["api", ..] => Err(AppError::not_found("not found")),
+        ["api", route @ ..] => {
+            let user = user.ok_or_else(AppError::sign_in)?;
+            signed_in(app, &user, request, body, route).await
+        }
         _ if method == Method::GET || method == Method::HEAD => static_file(app, path, &request.headers).await,
         _ => Err(AppError::method_not_allowed()),
+    }
+}
+
+async fn signed_in(app: &AppState, user: &User, request: &Parts, body: Body, route: &[&str]) -> Reply {
+    match (route, &request.method) {
+        (["books"], &Method::GET) => library::list(app, user),
+        (["books"], &Method::POST) => library::upload(app, user, &request.headers, body).await,
+        (["books", id], _) => library::book(app, user, request, body, id).await,
+        (["books", id, "file"], _) => library::file(app, user, request, id).await,
+        (["books", id, "cover"], _) => library::cover(app, user, request, body, id).await,
+        _ => Err(AppError::not_found("not found")),
     }
 }
 
