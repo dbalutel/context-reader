@@ -24,6 +24,9 @@ assert KIND in ('python', 'rust'), f'READER_SERVER={KIND!r}'
 PYTHON = ROOT / '.venv/bin/python'
 RUST = ROOT / 'target/debug/context-reader'
 
+# Python's server refuses connections once 5 are waiting, so tests open fewer than that at the same moment
+AT_ONCE = 4
+
 rust_only = unittest.skipUnless(KIND == 'rust', 'an intentional difference: see the design')
 
 

@@ -3,7 +3,7 @@ import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
-from .support import ApiTest, Client, raw_request
+from .support import AT_ONCE, ApiTest, Client, raw_request
 
 MAX_BOOK = 100_000_000
 MAX_COVER = 8 * 1024 * 1024
@@ -177,7 +177,7 @@ class LibraryTest(ApiTest):
                 status = client.req('PATCH', f'/api/books/{book_id}', {'fraction': i / 10},
                                     {'Cookie': self.ann.cookie})[0]
                 self.assertEqual(status, 200)
-        with ThreadPoolExecutor(12) as pool:
+        with ThreadPoolExecutor(AT_ONCE) as pool:
             list(pool.map(save, library))
         saved = self.server.json('library')
         self.assertEqual([(saved[b]['fraction'], saved[b]['future']) for b in library], [(0.5, b) for b in library])

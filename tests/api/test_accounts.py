@@ -4,7 +4,7 @@ import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from .support import ApiTest, Client
+from .support import AT_ONCE, ApiTest, Client
 
 OLD_BOOK = {'id': '0123456789abcdef', 'filename': 'old.epub', 'file': 'old.epub', 'size': 1, 'added': 1,
             'title': 'Old', 'author': '', 'hasCover': False}
@@ -110,9 +110,9 @@ class AccountsTest(ApiTest):
     def test_waiting_after_a_wrong_password_does_not_block_others(self):
         server = self.fresh().start()
         Client(server.base).register('Tess')
-        with ThreadPoolExecutor(8) as pool:
+        with ThreadPoolExecutor(AT_ONCE) as pool:
             started = time.time()
-            wrong = [pool.submit(self.login, 'Tess', 'wrong', None, Client(server.base)) for _ in range(8)]
+            wrong = [pool.submit(self.login, 'Tess', 'wrong', None, Client(server.base)) for _ in range(AT_ONCE)]
             time.sleep(0.1)
             self.assertEqual(Client(server.base).req('GET', '/api/config')[0], 200)
             self.assertLess(time.time() - started, 0.45)
@@ -162,7 +162,7 @@ class AccountsTest(ApiTest):
     def test_simultaneous_sign_ups_are_all_saved(self):
         server = self.fresh().start()
         names = [f'User {i}' for i in range(12)]
-        with ThreadPoolExecutor(12) as pool:
+        with ThreadPoolExecutor(AT_ONCE) as pool:
             list(pool.map(lambda name: Client(server.base).register(name), names))
         self.assertEqual({u['name'] for u in server.json('users').values()}, set(names))
         self.assertEqual(len(server.json('sessions')), 12)
