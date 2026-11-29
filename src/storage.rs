@@ -22,7 +22,8 @@ pub enum JsonFile {
 pub enum StorageError {
     #[error("{0}: {1}")]
     Io(PathBuf, std::io::Error),
-    #[error("{0} is corrupt: {1}")]
+    /// Says where the problem is, but never quotes the file: it may hold password hashes.
+    #[error("{0} is corrupt ({1})")]
     Corrupt(PathBuf, String),
 }
 
@@ -63,7 +64,8 @@ impl Store {
     pub fn read(&self, file: JsonFile) -> Result<Records, StorageError> {
         let path = self.data.join(file.name()).with_extension("json");
         match std::fs::read(&path) {
-            Ok(bytes) => serde_json::from_slice(&bytes).map_err(|e| StorageError::Corrupt(path, e.to_string())),
+            Ok(bytes) => serde_json::from_slice(&bytes)
+                .map_err(|e| StorageError::Corrupt(path, format!("line {}, column {}", e.line(), e.column()))),
             Err(e) if e.kind() == ErrorKind::NotFound => Ok(Records::new()),
             Err(e) => Err(StorageError::Io(path, e)),
         }
@@ -189,6 +191,24 @@ mod tests {
         let saved = std::fs::read_to_string(dir.path().join("users.json")).unwrap();
         let compact = text.replace(": ", ":").replace(", ", ",");
         assert_eq!(saved, compact.replace("\"a\":{}}", "\"a\":{},\"new\":{\"name\":\"new\"}}"));
+    }
+
+    /// Needs serde_json's `float_roundtrip` feature: without it, some numbers change a little on each save.
+    #[test]
+    fn saved_numbers_stay_exact() {
+        let (_dir, store) = store();
+        let times: Vec<f64> = (0..20_000).map(|i| 1_700_000_000_000.0 + f64::from(i) * 7_654_321.123_456_7).collect();
+        let fractions: Vec<f64> = (1..20_000).map(|i| 1.0 / f64::from(i)).collect();
+        let saved: Result<(), StorageError> = store.update(|tx| {
+            tx.edit(JsonFile::Library)?.insert("numbers".into(), json!([times, fractions]));
+            Ok(())
+        });
+        saved.unwrap();
+        let read = &store.read(JsonFile::Library).unwrap()["numbers"];
+        for (list, expected) in [(&read[0], &times), (&read[1], &fractions)] {
+            let changed = list.as_array().unwrap().iter().zip(expected).filter(|(a, b)| a.as_f64() != Some(**b));
+            assert_eq!(changed.count(), 0, "numbers changed");
+        }
     }
 
     #[test]

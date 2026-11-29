@@ -4,7 +4,7 @@ use std::{net::SocketAddr, path::Path, sync::Arc, time::UNIX_EPOCH};
 
 use axum::{
     Router,
-    body::Body,
+    body::{Body, Bytes},
     extract::{ConnectInfo, Request, State},
     http::{HeaderMap, HeaderName, HeaderValue, Method, StatusCode, header, request::Parts},
     response::{IntoResponse, Response},
@@ -13,9 +13,12 @@ use percent_encoding::percent_decode_str;
 use serde_json::{Value, json};
 
 use crate::{
+    accounts::{self, Throttle},
     config::Config,
-    storage::{StorageError, Store},
+    storage::{Records, StorageError, Store},
 };
+
+const MAX_JSON: usize = 64 * 1024;
 
 /// Languages readers can translate into.
 pub const TARGET_LANGS: [&str; 4] = ["en", "ru", "ro", "de"];
@@ -33,11 +36,12 @@ pub type AppState = Arc<App>;
 pub struct App {
     pub config: Config,
     pub store: Store,
+    pub throttle: Throttle,
 }
 
 impl App {
     pub fn new(config: Config) -> AppState {
-        Arc::new(App { store: Store::new(&config.data), config })
+        Arc::new(App { store: Store::new(&config.data), throttle: Throttle::default(), config })
     }
 }
 
@@ -53,6 +57,14 @@ pub enum AppError {
 impl AppError {
     pub fn new(status: StatusCode, message: impl Into<String>) -> Self {
         AppError::Reply(status, message.into())
+    }
+
+    pub fn bad_request(message: impl Into<String>) -> Self {
+        Self::new(StatusCode::BAD_REQUEST, message)
+    }
+
+    pub fn sign_in() -> Self {
+        Self::new(StatusCode::UNAUTHORIZED, "Sign in to continue.")
     }
 
     pub fn not_found(message: &str) -> Self {
@@ -100,6 +112,28 @@ pub fn json_reply(status: StatusCode, value: &Value) -> Response {
     reply(status, "application/json", value.to_string())
 }
 
+/// The whole request body, if it's no larger than `limit` bytes.
+pub async fn read_body(headers: &HeaderMap, body: Body, limit: usize) -> Result<Bytes, AppError> {
+    let length = headers.get(header::CONTENT_LENGTH).and_then(|value| value.to_str().ok()?.parse::<u64>().ok());
+    if length.is_some_and(|length| length > limit as u64) {
+        return Err(AppError::bad_request("too large")); // without reading any of it
+    }
+    axum::body::to_bytes(body, limit).await.map_err(|_| AppError::bad_request("The request was interrupted."))
+}
+
+/// A JSON object from the request body; an empty body counts as `{}`.
+pub async fn json_body(headers: &HeaderMap, body: Body) -> Result<Records, AppError> {
+    let bytes = read_body(headers, body, MAX_JSON).await?;
+    if bytes.is_empty() {
+        return Ok(Records::new());
+    }
+    match serde_json::from_slice(&bytes) {
+        Ok(Value::Object(fields)) => Ok(fields),
+        Ok(_) => Err(AppError::bad_request("expected an object")),
+        Err(_) => Err(AppError::bad_request("The request isn't valid JSON.")),
+    }
+}
+
 pub fn router(app: AppState) -> Router {
     // One handler, because which error wins (404, 401 or 405) depends on the order dispatch() checks things in.
     Router::new().fallback(handle).with_state(app)
@@ -114,10 +148,19 @@ async fn handle(State(app): State<AppState>, ConnectInfo(peer): ConnectInfo<Sock
     response
 }
 
-async fn dispatch(app: &AppState, _peer: SocketAddr, request: &Parts, _body: Body) -> Reply {
+async fn dispatch(app: &AppState, peer: SocketAddr, request: &Parts, body: Body) -> Reply {
     let path = request.uri.path();
     let segments: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
     let method = &request.method;
+    if let ["api", "books", id, ..] = segments.as_slice()
+        && !is_book_id(id)
+    {
+        return Err(AppError::not_found("no such book"));
+    }
+    let user = match segments.first() {
+        Some(&"api") => accounts::session_user(app, &request.headers)?,
+        _ => None,
+    };
     match segments.as_slice() {
         ["api", "config"] if method == Method::GET => Ok(json_reply(
             StatusCode::OK,
@@ -128,10 +171,18 @@ async fn dispatch(app: &AppState, _peer: SocketAddr, request: &Parts, _body: Bod
                 "passkeys": true,
             }),
         )),
-        ["api", ..] => Err(AppError::new(StatusCode::UNAUTHORIZED, "Sign in to continue.")),
+        ["api", "auth", action] if method == Method::GET || method == Method::POST => {
+            accounts::route(app, peer, request, body, action, user).await
+        }
+        ["api", ..] if user.is_none() => Err(AppError::sign_in()),
+        ["api", ..] => Err(AppError::not_found("not found")),
         _ if method == Method::GET || method == Method::HEAD => static_file(app, path, &request.headers).await,
         _ => Err(AppError::method_not_allowed()),
     }
+}
+
+fn is_book_id(id: &str) -> bool {
+    id.len() == 16 && id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
 async fn static_file(app: &AppState, path: &str, headers: &HeaderMap) -> Reply {

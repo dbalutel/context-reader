@@ -44,6 +44,16 @@ pub struct StoredPasskey {
     pub count: u32,
 }
 
+impl StoredPasskey {
+    pub fn from_json(value: &Value) -> Option<StoredPasskey> {
+        Some(StoredPasskey {
+            id: value.get("id")?.as_str()?.into(),
+            key: value.get("key")?.as_str()?.into(),
+            count: value.get("count")?.as_u64()?.try_into().ok()?,
+        })
+    }
+}
+
 /// The passkey domain and the exact origin the browser used.
 pub struct RelyingParty {
     pub id: String,
