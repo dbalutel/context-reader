@@ -47,8 +47,8 @@ spec doesn't change. Executors read both.
 | `src/library.rs` | Books, uploads, covers and metadata changes |
 | `src/lookup.rs`, `src/claude.rs` | Lookup rules, Google, cache and NDJSON; Claude client |
 | `src/store.rs`, `src/store/{gutenberg,wikisource,archive}.rs` | Store routes and cache; one file per source |
-| `tests/http/{support,fakes}.py`, `tests/http/test_*.py` | Server launcher, clients and fakes; shared tests |
-| `tests/http/COVERAGE.md` | Where each of the 39 original tests went |
+| `tests/api/{support,fakes}.py`, `tests/api/test_*.py` | Server launcher, clients and fakes; shared tests |
+| `tests/api/COVERAGE.md` | Where each of the 39 original tests went |
 | `tests/compat/` | Both-way data tests and made-up data |
 
 ---
@@ -90,7 +90,7 @@ to `.gitignore`.
 
 ### Task 2: Shared HTTP tests, passing on Python
 
-**Files:** Modify `server.py` (addresses only), `tests/e2e/run.sh`. Create `tests/http/`. Replace
+**Files:** Modify `server.py` (addresses only), `tests/e2e/run.sh`. Create `tests/api/`. Replace
 `tests/e2e/fake_server.py` with a launcher for the shared fakes.
 
 **Interfaces — Produces:**
@@ -110,7 +110,7 @@ to `.gitignore`.
   cache headers, encoded path traversal and symlinks leaving `public/`, `Straße` and Cyrillic names, expired
   sessions, unknown fields, `null`/boolean/number updates, simultaneous updates, both lookup modes, and the
   Claude request body and headers, retry counts, SSE errors and fallback.
-- [ ] Run `READER_SERVER=python .venv/bin/python -m unittest discover -s tests/http -t .`, then the original Python tests.
+- [ ] Run `READER_SERVER=python .venv/bin/python -m unittest discover -s tests/api -t .`, then the original Python tests.
   Expected: all pass. If Python fails a new test, correct the test to match the baseline, unless the spec lists the
   difference. Run those cases on Rust only.
 - [ ] Make `run.sh` start either server with the shared Claude and Google fakes. Keep their current answers and
@@ -132,12 +132,12 @@ to `.gitignore`.
   `unknown_fields_survive`. Run `cargo test storage`. Expected: fail.
 - [ ] Implement settings, storage, `/api/config`, errors and static files. Match Python's order of route, sign-in and
   method checks. Open static files only after checking that their resolved path is inside `public/`.
-- [ ] Run `cargo test` and `READER_SERVER=rust .venv/bin/python -m unittest tests.http.test_static`. Expected: pass. Commit.
+- [ ] Run `cargo test` and `READER_SERVER=rust .venv/bin/python -m unittest tests.api.test_static`. Expected: pass. Commit.
 
 ### Task 4: Accounts and commands
 
 **Files:** Create `src/{accounts,cli}.rs`. Modify `src/{main,http}.rs`. Test in
-`tests/http/test_{accounts,cli,rust_only}.py`.
+`tests/api/test_{accounts,cli,rust_only}.py`.
 
 **Interfaces — Produces:** `casefold(&str) -> String`, `valid_name(&str) -> bool`,
 `hash_password(&str, &[u8]) -> Result<String, AppError>`, `session_user(&AppState, &HeaderMap) -> Result<Option<User>, AppError>`,
@@ -153,7 +153,7 @@ and `Throttle`.
 
 ### Task 5: Passkey routes
 
-**Files:** Modify `src/{passkeys,http}.rs`. Test in `tests/http/test_passkeys.py`.
+**Files:** Modify `src/{passkeys,http}.rs`. Test in `tests/api/test_passkeys.py`.
 
 **Interfaces — Consumes:** Task 1's verification functions and Task 4's sessions and throttle. **Produces:**
 `Challenges::issue(Purpose, Option<&str>) -> [u8; 32]` and
@@ -169,7 +169,7 @@ and `Throttle`.
 
 ### Task 6: Library
 
-**Files:** Create `src/library.rs`. Modify `src/http.rs`. Test in `tests/http/test_library.py`.
+**Files:** Create `src/library.rs`. Modify `src/http.rs`. Test in `tests/api/test_library.py`.
 
 **Interfaces — Produces:** `clean_patch(&Map<String, Value>) -> Map<String, Value>`,
 `add_to_library(&AppState, NewBook) -> Result<Value, AppError>`, `owned_by_source(&AppState, &str, &str) -> Result<Option<Value>, AppError>`
@@ -186,7 +186,7 @@ and `Throttle`.
 
 ### Task 7: Lookups
 
-**Files:** Create `src/{lookup,claude}.rs`. Modify `src/http.rs`. Test in `tests/http/test_{lookup,rust_only}.py`.
+**Files:** Create `src/{lookup,claude}.rs`. Modify `src/http.rs`. Test in `tests/api/test_{lookup,rust_only}.py`.
 
 **Interfaces — Produces:** `clean_text(&str, usize) -> String`, `shape(&Value, &[&str], &str, bool) -> Value` (the final
 argument is `is_final`), `SseParser::push(&mut self, &[u8]) -> Result<Vec<SseEvent>, ClaudeError>` and
@@ -211,7 +211,7 @@ the lines, context, source, target, title and author.
 ### Task 8: Free books and audiobooks
 
 **Files:** Create `src/store.rs`, `src/store/{gutenberg,wikisource,archive}.rs`. Modify `src/{main,http}.rs`. Test in
-`tests/http/test_store.py`.
+`tests/api/test_store.py`.
 
 **Interfaces — Consumes:** Task 6's library functions. **Produces:** `SearchResult { books: Vec<Value>, more: bool }`,
 `gutenberg::search`, `wikisource::search` and `archive::search`. Each is async and returns `Result<SearchResult, AppError>`.
@@ -225,7 +225,7 @@ the lines, context, source, target, title and author.
 
 ### Task 9: Full compatibility and browser tests
 
-**Files:** Create `tests/compat/test_round_trip.py`. Modify `tests/e2e/run.sh`, `tests/http/COVERAGE.md`.
+**Files:** Create `tests/compat/test_round_trip.py`. Modify `tests/e2e/run.sh`, `tests/api/COVERAGE.md`.
 
 - [ ] Write `test_python_rust_python` as described in the spec. Run it with the Python server from `992b7a0` and with
   `c5c0d83`, the likely rollback version. Use `git archive` to put each version in its own temporary folder.

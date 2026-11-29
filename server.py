@@ -347,10 +347,13 @@ def is_short(text):
     return len(text.split()) <= 2
 
 
+GOOGLE = os.environ.get('READER_GOOGLE_URL', 'https://clients5.google.com/translate_a/t')
+
+
 def google_translate(texts, source, target):
     # shortcut: unofficial Google endpoint (no key, may change); swap for the paid API if it breaks
     query = urllib.parse.urlencode({'client': 'dict-chrome-ex', 'sl': source, 'tl': target})
-    req = urllib.request.Request('https://clients5.google.com/translate_a/t?' + query,
+    req = urllib.request.Request(GOOGLE + '?' + query,
                                  urllib.parse.urlencode([('q', t) for t in texts]).encode(),
                                  {'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req, timeout=5) as r:
@@ -400,8 +403,12 @@ def shape(data, lines, source, final=True):
 
 # ---------- store (Project Gutenberg) ----------
 
-GUTENBERG = 'https://www.gutenberg.org'
-GUTENBERG_MIRROR = 'https://gutenberg.pglaf.org'  # same files and covers, refreshed weekly, but no search
+# the READER_*_URL settings point these at local fakes in tests
+GUTENBERG = os.environ.get('READER_GUTENBERG_URL', 'https://www.gutenberg.org')
+# same files and covers, refreshed weekly, but no search
+GUTENBERG_MIRROR = os.environ.get('READER_GUTENBERG_MIRROR_URL', 'https://gutenberg.pglaf.org')
+WIKISOURCE = os.environ.get('READER_WIKISOURCE_URL', 'https://{lang}.wikisource.org')
+WS_EXPORT = os.environ.get('READER_WS_EXPORT_URL', 'https://ws-export.wmcloud.org/')
 CATALOG = DATA / 'pg_catalog.csv.gz'  # the mirror's list of every book, for searching while gutenberg.org is down
 STORE_LANGS = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ro')
 LANG_BY_NAME = {'English': 'en', 'German': 'de', 'French': 'fr', 'Spanish': 'es', 'Italian': 'it',
@@ -528,7 +535,7 @@ def wikisource_search(q, lang):
     hit = _store_cache.get(key)
     if hit and time.time() - hit[0] < 6 * 3600:
         return hit[1]
-    url = f'https://{lang}.wikisource.org/w/api.php?' + urllib.parse.urlencode({
+    url = WIKISOURCE.replace('{lang}', lang) + '/w/api.php?' + urllib.parse.urlencode({
         'action': 'query', 'generator': 'search', 'gsrsearch': q, 'gsrnamespace': 0, 'gsrlimit': 30,
         'prop': 'pageprops', 'ppprop': 'disambiguation', 'format': 'json', 'formatversion': 2})
     with http_get(url) as res:
@@ -590,13 +597,13 @@ def download_epub(gid, dest):
 
 def download_wikisource(lang, page, dest):
     """A whole Wikisource work (all its chapters) as EPUB, built by Wikimedia's export tool (War and Peace takes ~5 s)."""
-    save_epub('https://ws-export.wmcloud.org/?' + urllib.parse.urlencode(
+    save_epub(WS_EXPORT + '?' + urllib.parse.urlencode(
         {'lang': lang, 'page': page, 'format': 'epub-3'}), dest, timeout=180)
 
 
 # ---------- audiobooks (Internet Archive) ----------
 
-ARCHIVE = 'https://archive.org'
+ARCHIVE = os.environ.get('READER_ARCHIVE_URL', 'https://archive.org')
 ARCHIVE_LANGS = {'en': 'eng English', 'de': 'deu ger German', 'fr': 'fra fre French', 'es': 'spa Spanish',
                  'it': 'ita Italian', 'ru': 'rus Russian', 'ro': 'ron rum Romanian'}
 ARCHIVE_ID_RE = re.compile(r'^[A-Za-z0-9][\w.-]{0,99}$')
