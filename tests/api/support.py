@@ -56,12 +56,9 @@ class ServerProcess:
         }
         self.env = {k: v for k, v in settings.items() if v is not None}
         if kind == 'python':
-            if public:  # server.py serves the public folder next to it
-                app = self._tmp / 'app'
-                app.mkdir()
-                shutil.copy(script, app / 'server.py')
-                (app / 'public').symlink_to(Path(public).resolve())
-                script = app / 'server.py'
+            if public:  # server.py serves the `public` folder next to it, so put a copy there
+                assert Path(public).name == 'public'
+                script = shutil.copy(script, Path(public).parent / 'server.py')
             self.command = [str(PYTHON), str(script)]
         else:
             self.env['READER_PUBLIC'] = str(public or ROOT / 'public')
@@ -166,3 +163,25 @@ class ApiTest(unittest.TestCase):
         server = ServerProcess({**self.fakes.env, **self.env, **(env or {})}, **options)
         self.addCleanup(server.close)
         return server
+
+
+def raw_request(base, head, body=b'', half_close=False):
+    """Send exact bytes, for requests urllib can't make. Returns (status, body), or (None, b'') without a reply."""
+    host, port = base.removeprefix('http://').split(':')
+    with socket.create_connection((host, int(port)), 10) as s:
+        s.sendall(head.replace('\n', '\r\n').encode() + b'\r\n' + body)
+        if half_close:
+            s.shutdown(socket.SHUT_WR)
+        got = b''
+        try:
+            while chunk := s.recv(65536):
+                got += chunk
+                header, split, rest = got.partition(b'\r\n\r\n')
+                lengths = [int(line.split(b':')[1]) for line in header.split(b'\r\n')
+                           if line.lower().startswith(b'content-length:')]
+                if split and lengths and len(rest) >= lengths[0]:
+                    break
+        except ConnectionResetError:
+            pass
+    header, _, rest = got.partition(b'\r\n\r\n')
+    return (int(header.split()[1]), rest) if header else (None, b'')

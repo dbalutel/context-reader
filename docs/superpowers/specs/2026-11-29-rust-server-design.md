@@ -170,6 +170,8 @@ that `webauthn==3.0.1` offers by default when a passkey is created, since the st
 Keep the input cleanup, language rules, prompt, schema, result format, cache key and 4,096-entry limit. Selections
 are limited to 1,000 Unicode characters. One- or two-word selections go to Google with a 5 s timeout, then to
 Claude if Google fails. Google still works without an API key. Copy the prompt and schema from `server.py` exactly.
+My call, and an intentional difference: if a Google reply is cut off, Rust also tries Claude. Python crashes without
+replying, so this is a Rust-only test.
 
 **Claude client:** there's no official Rust SDK in Anthropic's list, so write a small client for this streaming
 Messages API call. Before writing it, compare the HTTP request with what the installed `anthropic==2.3.0` SDK
@@ -262,7 +264,7 @@ software passkey device. Python stays a test dependency on the Mac but won't be 
   uploads, headers, Unicode names, expired sessions, unknown JSON fields, corrupt JSON, simultaneous updates,
   Claude retries and timeouts, split SSE events, and early stream endings. Use Rust unit tests with a controlled
   clock for long waits instead of sleeping. Only cancellation before the first partial, Claude streams that end
-  early, drop or time out after they start, corrupt JSON and other differences allowed above can have Rust-only
+  early, drop or time out after they start, cut-off Google replies, corrupt JSON and other differences allowed above can have Rust-only
   HTTP checks.
 - **Both-way compatibility:** start with made-up data written by Python, including a known password, active session,
   passkeys, books, progress and an audiobook. Use it and change it in Rust, then do the same in Python and check

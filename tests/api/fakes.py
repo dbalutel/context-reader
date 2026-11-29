@@ -201,9 +201,17 @@ def claude_start(model='claude-sonnet-5-5'):
         'stop_sequence': None, 'usage': {'input_tokens': 1, 'output_tokens': 1}})
 
 
-def claude_block(index, *texts, kind='text'):
-    """One content block: text sent in the given pieces, or an empty block of another kind (such as 'fallback')."""
-    block = {'type': 'text', 'text': ''} if kind == 'text' else {'type': kind}
+def claude_fallback(index):
+    """The block that marks a switch to another model after the first one declined."""
+    return [sse('content_block_start', index=index, content_block={
+                'type': 'fallback', 'from': {'model': 'claude-sonnet-5-5'}, 'to': {'model': 'claude-opus-5-5'},
+                'trigger': {'type': 'refusal'}}),
+            sse('content_block_stop', index=index)]
+
+
+def claude_block(index, *texts):
+    """A text block, sent in the given pieces."""
+    block = {'type': 'text', 'text': ''}
     return [sse('content_block_start', index=index, content_block=block),
             *(sse('content_block_delta', index=index, delta={'type': 'text_delta', 'text': t}) for t in texts),
             sse('content_block_stop', index=index)]
