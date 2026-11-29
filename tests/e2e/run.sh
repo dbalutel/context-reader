@@ -2,7 +2,7 @@
 # Browser tests in headless Chrome against the app with fake Claude and Google, on a throwaway data dir.
 #   tests/e2e/run.sh                 # all specs
 #   tests/e2e/run.sh install.mjs     # one spec
-#   READER_SERVER=rust tests/e2e/run.sh   # against the Rust server (python is the default)
+#   READER_SERVER=python tests/e2e/run.sh   # against the Python server (Rust is the default)
 #   SKIP_STORE=1 tests/e2e/run.sh    # without the live Project Gutenberg store section
 # Needs Google Chrome (or CHROME=/path/to/chrome) and Node; screenshots land in tests/e2e/shots/.
 set -euo pipefail
@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 [ -d node_modules ] || npm ci --silent
 PY=../../.venv/bin/python
 [ -x "$PY" ] || PY=python3
-[ "${READER_SERVER:-python}" != rust ] || (cd ../.. && cargo build --quiet)
+[ "${READER_SERVER:-rust}" != rust ] || (cd ../.. && cargo build --quiet)
 
 DATA=$(mktemp -d)
 PORT=${PORT:-8199}

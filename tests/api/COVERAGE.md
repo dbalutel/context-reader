@@ -1,7 +1,7 @@
 # Where the original Python tests went
 
 The 39 tests in `tests/test_{accounts,lookup,server}.py` use `server.py` directly. The shared tests in this folder
-cover the same behavior through HTTP, commands and data files, on either server. "Rust" marks a planned Rust unit
+cover the same behavior through HTTP, commands and data files, on either server. "Rust" marks a Rust unit
 test for details that the shared tests can't check as closely.
 
 | Original test | Now covered by |
@@ -23,7 +23,7 @@ test for details that the shared tests can't check as closely.
 | test_fallback_discards_the_declined_models_text | test_lookup: same name; Rust: fallback_clears_text |
 | test_stop_reasons | test_lookup: same name |
 | test_api_errors_become_reader_messages | test_lookup: test_api_errors_and_retries, test_unreachable |
-| test_shape_partial_and_final | test_lookup: test_partial_lines_stay_aligned, test_lines_are_kept, test_dictionary; Rust: shape tests |
+| test_shape_partial_and_final | test_lookup: test_partial_lines_stay_aligned, test_lines_are_kept, test_dictionary; Rust: shape_matches_python |
 | test_is_short | test_lookup: test_short_selections_go_to_google |
 | test_google_translate_parses_both_answer_shapes | test_lookup: test_google_answer_shapes, test_bad_google_answers_go_to_claude, test_short_selections_go_to_google |
 | test_google_lookup | test_lookup: test_google_answer_shapes, test_short_selections_go_to_google, test_bad_google_answers_go_to_claude |

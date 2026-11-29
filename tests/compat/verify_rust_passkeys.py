@@ -5,12 +5,14 @@
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-from make_passkeys import BE, BS, ORIGIN, RP_ID, UP, UV, Device, b64, python_registers, python_signs_in
-
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tests.compat.make_passkeys import BE, BS, ORIGIN, RP_ID, UP, UV, Device, b64, python_registers, python_signs_in  # noqa: E402
+
 CASES = [(alg, fmt, flags) for alg in ('EdDSA', 'ES256', 'RS256') for fmt, flags in
          (('none', UP | UV), ('none', UP | UV | BE | BS), ('packed', UP | UV))]
 CASES.append(('ES256', 'fido-u2f', UP | UV))

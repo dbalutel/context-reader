@@ -1,6 +1,6 @@
 """Starts the real server, Python or Rust, so the tests only use it from outside: HTTP, commands and data files.
 
-READER_SERVER=python (the default) or rust chooses which. Nothing here imports server.py or uses the internet.
+READER_SERVER=rust (the default; run `cargo build` first) or python chooses which. Nothing here imports server.py or uses the internet.
 """
 import http.cookiejar
 import json
@@ -19,7 +19,7 @@ from pathlib import Path
 from .fakes import FakeServices, addresses
 
 ROOT = Path(__file__).resolve().parents[2]
-KIND = os.environ.get('READER_SERVER', 'python')
+KIND = os.environ.get('READER_SERVER', 'rust')
 assert KIND in ('python', 'rust'), f'READER_SERVER={KIND!r}'
 PYTHON = ROOT / '.venv/bin/python'
 RUST = ROOT / 'target/debug/context-reader'
