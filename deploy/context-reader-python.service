@@ -1,0 +1,38 @@
+[Unit]
+Description=Context Reader, previous Python version (rollback)
+After=network-online.target
+Wants=network-online.target
+
+# Only for rolling back from Rust (see CUTOVER.md). It runs the copy of the old code, frontend and Python packages
+# in /srv/context-reader-python, with the same data. Never run it and the Rust server at the same time.
+[Service]
+User=reader
+Group=reader
+WorkingDirectory=/srv/context-reader-python
+Environment=READER_DATA=/var/lib/context-reader
+Environment=READER_HOST=127.0.0.1
+Environment=READER_PORT=8095
+# accounts come from `server.py add-user NAME`, not from the sign-in screen
+Environment=READER_SIGNUPS=closed
+# ANTHROPIC_API_KEY=... (required for lookups) and optional READER_MODEL=...
+EnvironmentFile=-/etc/context-reader.env
+ExecStart=/srv/context-reader-python/.venv/bin/python server.py
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/context-reader
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

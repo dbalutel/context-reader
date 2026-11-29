@@ -3,20 +3,21 @@ Description=Context Reader (e-book reader with in-context translation)
 After=network-online.target
 Wants=network-online.target
 
-# Layout: code in /srv/context-reader (written by deploy.sh as the admin user, read-only to the app),
+# Layout: the program and public/ in /srv/context-reader (written by deploy.sh as the admin user, read-only to the app),
 # data in /var/lib/context-reader (only the app's own `reader` user can read it).
 [Service]
 User=reader
 Group=reader
 WorkingDirectory=/srv/context-reader
 Environment=READER_DATA=/var/lib/context-reader
+Environment=READER_PUBLIC=/srv/context-reader/public
 Environment=READER_HOST=127.0.0.1
 Environment=READER_PORT=8095
-# accounts come from `server.py add-user NAME`, not from the sign-in screen
+# accounts come from `context-reader add-user NAME`, not from the sign-in screen
 Environment=READER_SIGNUPS=closed
 # ANTHROPIC_API_KEY=... (required for lookups) and optional READER_MODEL=...
 EnvironmentFile=-/etc/context-reader.env
-ExecStart=/srv/context-reader/.venv/bin/python server.py
+ExecStart=/srv/context-reader/context-reader
 Restart=on-failure
 RestartSec=3
 

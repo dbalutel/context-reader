@@ -44,3 +44,6 @@ tempfile = "3"
 # password hashing is far too slow without this, even for tests
 [profile.dev.package."*"]
 opt-level = 3
+
+[profile.release]
+strip = "symbols"

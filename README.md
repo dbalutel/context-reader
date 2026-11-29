@@ -38,35 +38,54 @@ Add `READER_MODEL=claude-haiku-5-5` (about 20× cheaper) or another model to the
 ## Layout
 
 ```
-server.py            stdlib HTTP server: static files, library API, lookup proxy
+src/                 the Rust server
+  http.rs            routes, replies and static files
+  accounts.rs        names, passwords, sessions, throttling      passkeys.rs   passkeys
+  library.rs         books, uploads, covers, progress            storage.rs    the JSON files
+  lookup.rs          lookups, Google, the cache                  claude.rs     Claude client
+  store.rs, store/   Gutenberg, Wikisource and Internet Archive  cli.rs        commands
+server.py            the previous Python server, kept for rolling back (see deploy/CUTOVER.md)
 public/              the app (no build step, plain ES modules)
   app.js             library, uploads, reader, selection → lookup, settings
   text-book.js       TXT/HTML adapter for foliate-js
   sw.js              offline cache
   vendor/foliate/    foliate-js (see VERSION for the commit and the one local patch)
   fonts/             Literata, Source Serif 4, Atkinson Hyperlegible Next (self-hosted, SIL OFL 1.1: OFL-*.txt)
-deploy/              systemd unit, Caddy site block, deploy script
+deploy/              systemd units, Caddy site block, deploy script, the switch from Python (CUTOVER.md)
 tests/               unit + browser tests (see Tests)
+```
+
+## Run it locally
+
+Needs [Rust](https://rustup.rs) (`rust-toolchain.toml` picks the version). Open http://127.0.0.1:8095; books and accounts go in `./data`.
+
+```bash
+cargo run
 ```
 
 ## Tests
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # once: same packages as the server
-.venv/bin/python -m unittest discover tests     # server: library, accounts, store, lookups (Claude streaming,
-                                                # Google for 1-2 words, cancel on close), sign-up rules, throttling,
-                                                # passkeys (real signatures from a software authenticator), all offline
-node --test tests/*.test.mjs                    # TXT/HTML book adapter
-tests/e2e/run.sh                                # headless Chrome: every format, lookups (streaming, cancel,
-                                                # Google vs Claude), appearance, scroll mode, progress, store,
-                                                # accounts, home-screen install, passkeys (Chrome's virtual
-                                                # authenticator). Needs Google Chrome.
+cargo install cargo-zigbuild --version 0.24.1 --locked   # once, only needed to deploy
+tests/run.sh                  # every offline check, about 3 minutes. It sets up .venv itself and needs Rust, Python 3 and Node:
+                              #   Rust unit tests; the whole server from outside (accounts, passkeys, library, lookups,
+                              #   store) with local stand-ins for every outside service; switching between
+                              #   Rust and Python on the same data; deploy.sh; the TXT/HTML book adapter
+tests/e2e/run.sh              # headless Chrome: every format, lookups (streaming, cancel,
+                              # Google vs Claude), appearance, scroll mode, progress, store,
+                              # accounts, home-screen install, passkeys (Chrome's virtual
+                              # authenticator). Needs Google Chrome.
 ```
+
+The shared tests in `tests/api` and the browser tests can also run on the Python server: add `READER_SERVER=python`.
+For Rust (the default), run `cargo build` before running `tests/api` by itself. `tests/api/COVERAGE.md` shows where each
+original Python test went. `tests/fixtures/python` holds results from `server.py` that the Rust unit tests compare with
+(`tests/compat/record_python.py` records them).
 
 The browser tests start the real server with fake Claude and Google (`tests/e2e/fake_server.py`) on a
 throwaway data folder; only the store section goes online (to Project Gutenberg; `SKIP_STORE=1` skips it).
 Sample books in `tests/fixtures/books/` are Project Gutenberg public-domain editions plus a short folk tale.
-`deploy/deploy.sh` runs the unit tests before every deploy.
+`deploy/deploy.sh` runs `tests/run.sh` before every deploy.
 
 API: `POST /api/auth/register|login|logout`, `POST /api/auth/passkey-options|passkey-add|passkey-remove|passkey-login-options|passkey-login`, `GET /api/auth/me`, `GET/POST /api/books`, `GET/PATCH/DELETE /api/books/:id`, `GET /api/books/:id/file`, `GET/PUT /api/books/:id/cover`, `POST /api/lookup`, `GET /api/store?q=&lang=&page=`, `POST /api/store/:gutenbergId`, `GET /api/store/:gutenbergId/cover`, `GET /api/config`.
 
@@ -77,25 +96,29 @@ Passwords are hashed with scrypt; sessions are a long-lived HttpOnly cookie (one
 - **Sign-ups:** `READER_SIGNUPS=closed` (set in `deploy/context-reader.service`) turns off "Create account" in the app. Without it, anyone who can reach the server can register.
 - **Create an account** (asks for the password twice):
   ```bash
-  ssh -t vps 'sudo -u reader env READER_DATA=/var/lib/context-reader /srv/context-reader/.venv/bin/python /srv/context-reader/server.py add-user NAME'
+  ssh -t vps 'sudo -u reader env READER_DATA=/var/lib/context-reader /srv/context-reader/context-reader add-user NAME'
   ```
+  Until the switch from Python, replace the last path with `/srv/context-reader/.venv/bin/python /srv/context-reader/server.py`.
 - **Reset a forgotten password** (also signs that account out everywhere): the same command with `set-password NAME`.
-- **Passkeys** use the `webauthn` package. They're tied to the address they were made on (a passkey made on one address doesn't work on another), always ask for Face ID, fingerprint or PIN, and each challenge works once and expires after 5 minutes. Remove one under Account; also delete it from the password manager.
+- **Check the data** (changes nothing; also checks that every passkey can be used): the same command with just `check-data`.
+- **Passkeys** use `webauthn-rs-core`, plus `passkey-auth` for EdDSA keys, which the first can't check. `passkey-auth` is very new, so its version is pinned: read its code before changing it. Passkeys are tied to the address they were made on (a passkey made on one address doesn't work on another), always ask for Face ID, fingerprint or PIN, and each challenge works once and expires after 5 minutes. Remove one under Account; also delete it from the password manager.
 - **Throttling:** 10 failed sign-ins (password or passkey) from one IP in 15 minutes block that IP for the rest of the window. Behind Caddy the client IP comes from the last `X-Forwarded-For` entry.
 
 ## Deploying
 
-Updates: `./deploy/deploy.sh vps` runs the tests, rsyncs to the server, installs `requirements.txt` and restarts the service. Data is never touched by deploys.
+**The first switch from Python to Rust has its own steps: [deploy/CUTOVER.md](deploy/CUTOVER.md).** Until then, `deploy.sh` refuses to run.
+
+Updates: `./deploy/deploy.sh vps` runs `tests/run.sh`, builds the program for the server's CPU, uploads it with `public/`, swaps it in, restarts the service and checks that it answers. Nothing is built on the server. The previous program is kept as `/srv/context-reader/context-reader.previous`, and if the restart fails, the script shows how to go back. Data is never touched by deploys.
 
 How the VPS (Ubuntu 24.04, `ssh vps`) is set up:
 
 - **Access:** SSH keys only, as the admin user `dbalutel` (passwordless sudo); root login and passwords are off (`/etc/ssh/sshd_config.d/00-hardening.conf`). fail2ban bans an IP for an hour after 5 failed SSH logins. Security updates install automatically.
 - **Firewall (ufw):** SSH from anywhere; ports 80/443 only from Cloudflare (`deploy/cloudflare-only.sh`, re-run it if Cloudflare's ranges change). Everything else is closed.
-- **App:** code in `/srv/context-reader` (owned by the admin user, `~/context-reader` links to it), data in `/var/lib/context-reader` (only the `reader` system user can read it). `deploy/context-reader.service` runs it as `reader` on 127.0.0.1:8095 with systemd sandboxing and sign-ups closed. The API key is in `/etc/context-reader.env` (root only).
+- **App:** the program and `public/` in `/srv/context-reader` (owned by the admin user, `~/context-reader` links to it), data in `/var/lib/context-reader` (only the `reader` system user can read it). `deploy/context-reader.service` runs it as `reader` on 127.0.0.1:8095 with systemd sandboxing and sign-ups closed. The API key is in `/etc/context-reader.env` (root only).
 - **Caddy** (official apt repo): `deploy/Caddyfile` → `/etc/caddy/Caddyfile`. It gets and renews a Let's Encrypt certificate for `reader.balu.party` itself over port 80, through Cloudflare, and passes the visitor's real IP (Cloudflare's `CF-Connecting-IP`) to the app as `X-Real-IP`.
 - **Cloudflare:** `reader` A and AAAA records, proxied (DDoS protection, hides the server's IP); SSL/TLS mode **Full (strict)**, so Cloudflare checks the server's certificate. The free plan caps uploads at 100 MB, so the app does too.
 
-First-time setup on a fresh server, in short: create the `reader` user and the two folders, rsync the code, `python3 -m venv /srv/context-reader/.venv && /srv/context-reader/.venv/bin/pip install -r /srv/context-reader/requirements.txt`, copy the service file and Caddyfile into place, add the DNS records, then the API key and accounts.
+First-time setup on a fresh server, in short: create the `reader` user and the two folders, build the program as in step 1 of `deploy/CUTOVER.md`, copy it and `public/` to `/srv/context-reader`, copy the service file and Caddyfile into place, add the DNS records, then the API key and accounts. After that, `deploy.sh` handles updates.
 
 ## Known limits
 

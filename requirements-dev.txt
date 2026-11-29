@@ -1,0 +1,3 @@
+# For tests and Linux builds on your own computer. The Rust server on the VPS needs none of this.
+-r requirements.txt
+ziglang==0.17.1
