@@ -98,7 +98,6 @@ Passwords are hashed with scrypt; sessions are a long-lived HttpOnly cookie (one
   ```bash
   ssh -t vps 'sudo -u reader env READER_DATA=/var/lib/context-reader /srv/context-reader/context-reader add-user NAME'
   ```
-  Until the switch from Python, replace the last path with `/srv/context-reader/.venv/bin/python /srv/context-reader/server.py`.
 - **Reset a forgotten password** (also signs that account out everywhere): the same command with `set-password NAME`.
 - **Check the data** (changes nothing; also checks that every passkey can be used): the same command with just `check-data`.
 - **Passkeys** use `webauthn-rs-core`, plus `passkey-auth` for EdDSA keys, which the first can't check. `passkey-auth` is very new, so its version is pinned: read its code before changing it. Passkeys are tied to the address they were made on (a passkey made on one address doesn't work on another), always ask for Face ID, fingerprint or PIN, and each challenge works once and expires after 5 minutes. Remove one under Account; also delete it from the password manager.
@@ -106,11 +105,11 @@ Passwords are hashed with scrypt; sessions are a long-lived HttpOnly cookie (one
 
 ## Deploying
 
-**The first switch from Python to Rust has its own steps: [deploy/CUTOVER.md](deploy/CUTOVER.md).** Until then, `deploy.sh` refuses to run.
+**The VPS switched from Python to Rust on 2026-12-05**, following [deploy/CUTOVER.md](deploy/CUTOVER.md). Until at least 2026-12-19, it keeps the Python version for rolling back in `/srv/context-reader-python` and the JSON backup in `/var/backups/context-reader-20261205-010815` (see Roll back in CUTOVER.md). `deploy.sh` refuses to run while the server is rolled back.
 
 Updates: `./deploy/deploy.sh vps` runs `tests/run.sh`, builds the program for the server's CPU, uploads it with `public/`, swaps it in, restarts the service and checks that it answers. If it doesn't, the server goes back to the last working program (`/srv/context-reader/context-reader.previous`) and `public/` stays as it was. Nothing is built on the server. Data is never touched by deploys.
 
-How the VPS (Ubuntu 24.04, `ssh vps`) is set up:
+How the VPS (Ubuntu 26.04, x86-64, `ssh vps`) is set up:
 
 - **Access:** SSH keys only, as the admin user `dbalutel` (passwordless sudo); root login and passwords are off (`/etc/ssh/sshd_config.d/00-hardening.conf`). fail2ban bans an IP for an hour after 5 failed SSH logins. Security updates install automatically.
 - **Firewall (ufw):** SSH from anywhere; ports 80/443 only from Cloudflare (`deploy/cloudflare-only.sh`, re-run it if Cloudflare's ranges change). Everything else is closed.

@@ -52,17 +52,20 @@ ssh vps 'sudo -u reader env READER_DATA=/var/lib/context-reader /srv/context-rea
 If it reports a problem, including a passkey that can't be used, **don't switch**. Nobody should have to add a passkey
 again because of this change without the owner deciding that first.
 
-Start the new server for 20 seconds on another port, with an empty temporary data folder and no API key:
+Start the new server for 20 seconds on another free port, with an empty temporary data folder and no API key. Other
+apps on the VPS use some ports (8096 is taken), so the script picks the first free one from 8097 up:
 
 ```bash
 ssh vps bash -s <<'REMOTE'
 set -euo pipefail
+port=8097
+while ss -ltnH "sport = :$port" | grep -q .; do port=$((port + 1)); done
 data=$(sudo -u reader mktemp -d /tmp/reader-rehearsal.XXXXXX)
-sudo -u reader env READER_DATA="$data" READER_PUBLIC=/srv/context-reader-new/public READER_PORT=8096 \
+sudo -u reader env READER_DATA="$data" READER_PUBLIC=/srv/context-reader-new/public READER_PORT=$port \
     READER_SIGNUPS=closed timeout 20 /srv/context-reader-new/context-reader &
 sleep 2
-curl -fsS http://127.0.0.1:8096/api/config; echo
-curl -fsS -o /dev/null -w 'home page: %{http_code}\n' http://127.0.0.1:8096/
+curl -fsS http://127.0.0.1:$port/api/config; echo
+curl -fsS -o /dev/null -w 'home page: %{http_code}\n' http://127.0.0.1:$port/
 wait || true    # timeout stops it
 echo "temporary data folder: $data"
 REMOTE
