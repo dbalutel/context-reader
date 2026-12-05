@@ -10,6 +10,7 @@ cd "$(dirname "$0")"
 [ -d node_modules ] || npm ci --silent
 PY=../../.venv/bin/python
 [ -x "$PY" ] || PY=python3
+command -v cargo >/dev/null || export PATH="$HOME/.cargo/bin:$PATH"
 [ "${READER_SERVER:-rust}" != rust ] || (cd ../.. && cargo build --quiet)
 
 DATA=$(mktemp -d)
